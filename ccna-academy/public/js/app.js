@@ -7,6 +7,8 @@ import { manga, player, icon } from './anim.js';
 
 const view = document.getElementById('view');
 let events = [], S = L.derive([]), device, syncState = '未同期';
+// 公開ページ版はサーバーがないので、記録は端末内にだけ保存する
+const STATIC = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).has('static');
 
 const set = (k) => S.settings[k];
 // 未設定なら、学習を始めた日の30日後（現行試験の最終日まで）
@@ -26,6 +28,7 @@ async function record(type, data) {
 let syncTimer;
 const scheduleSync = () => { clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 1500); };
 async function doSync() {
+  if (STATIC) { syncState = '学習記録はこの端末に保存しています'; return; }
   try {
     const got = await db.sync();
     events = await db.allEvents(); S = L.derive(events);
@@ -385,6 +388,7 @@ async function addPack(pack) {
   return shared;
 }
 async function importFile(file) {
+  if (STATIC && /\.apkg$/i.test(file.name)) throw new Error('公開ページ版はAnki（.apkg）に未対応です');
   const id = `import-${L.hash(file.name)}`;
   const source = { id, name: file.name, url: '', license: '利用者が取り込み', note: '' };
   let pack, msg;
@@ -396,7 +400,9 @@ async function importFile(file) {
     msg = `カード ${j.cards.length}枚（画像を含む ${j.withImages}枚は画像なし）`;
   } else {
     const r = L.importQuestions(file.name, await file.text(), id);
-    pack = { source, updated: Date.now(), questions: r.questions };
+    // 取得元の名前がファイルに書かれていればそれを表示する
+    const own = /\.json$/i.test(file.name) ? JSON.parse(await file.text()).source : null;
+    pack = { source: own ? { ...source, ...own, id } : source, updated: Date.now(), questions: r.questions };
     msg = `問題 ${r.questions.length}問（読めなかった ${r.skipped}件）`;
   }
   const shared = await addPack(pack);
@@ -414,10 +420,10 @@ function settings() {
       check('問題の約1/4を模擬試験用に取り置く', set('reserve') !== false, (v) => save('reserve', v))),
     card(h('h2', {}, '問題の取得元'), C.packs.map((p) => h('div', {}, check(`${p.source.name}（${p.questions?.length ?? p.cards?.length}件）`, !set('disabled')?.[p.source.id], (v) => save('disabled', { ...set('disabled'), [p.source.id]: !v })), h('p', { class: 'sub' }, `${p.source.license}${p.source.ai ? '・AI支援で作成' : ''} ${p.source.note || ''}`)))),
     card(h('h2', {}, '教材の取り込み'), h('p', { class: 'sub' }, 'Anki（.apkg）、問題集（.json / .csv / .md）。CSVの列は q,option1,option2,…,answer（番号かA,B…）,explanation,obj。HTMLは未対応です。'),
-      h('input', { type: 'file', accept: '.apkg,.json,.csv,.md,.markdown', onchange: async (e) => { try { await importFile(e.target.files[0]); } catch (err) { toast(`失敗: ${err.message}`); } } }),
+      h('input', { type: 'file', accept: '.apkg,.json,.csv,.md,.markdown', multiple: true, onchange: async (e) => { try { for (const f of [...e.target.files]) await importFile(f); } catch (err) { toast(`失敗: ${err.message}`); } } }),
       h('p', { class: 'sub' }, h('a', { href: 'https://www.youtube.com/@JeremysITLab', target: '_blank', rel: 'noopener' }, "Jeremy's IT Lab"), ' の無料Ankiデッキは公式の案内から入手して取り込めます。')),
     card(h('h2', {}, 'オフラインと同期'), h('p', {}, syncState),
-      btn('今すぐ同期', async () => { await doSync(); route(); }),
+      STATIC ? null : btn('今すぐ同期', async () => { await doSync(); route(); }),
       btn('教材を端末に保存し直す', async () => { const r = await navigator.serviceWorker?.ready; r?.active?.postMessage('precache'); await loadContent(); selectQuestions(set('disabled')); toast('保存を開始しました'); }),
       btn('学習記録を書き出す', () => { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(events)], { type: 'application/json' })), download: `ccna-records-${L.dayKey(Date.now())}.json` }); a.click(); }),
       h('label', { class: 'row' }, h('span', {}, '記録を読み込む'), h('input', { type: 'file', accept: '.json', onchange: async (e) => { const list = JSON.parse(await e.target.files[0].text()).filter((x) => x.id && x.type && x.ts); await db.putEvents(list.map((x) => ({ ...x, synced: 0 }))); events = await db.allEvents(); S = L.derive(events); scheduleSync(); toast(`${list.length}件を読み込みました`); } }))),

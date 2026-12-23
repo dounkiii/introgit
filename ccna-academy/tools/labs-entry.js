@@ -23,7 +23,7 @@ async function syncDone() {
     const P = store.data.progress;
     const fresh = Object.entries(P.labs).filter(([id, v]) => v.completed && !known.has(id)).map(([id]) => ({ id: `lab-${id}`, ts: Date.now(), device: localStorage.getItem('device') || 'lab', type: 'lab', data: { id }, synced: 0 }));
     if (fresh.length) await db.putEvents(fresh);
-    await db.sync();
+    if (!location.hostname.endsWith('.github.io')) await db.sync();
     for (const e of await db.allEvents()) if (e.type === 'lab') (P.labs[e.data.id] ||= { done: [], answers: {}, t: 0 }).completed = true;
   } catch { /* オフライン時は次の機会に送る */ }
 }
