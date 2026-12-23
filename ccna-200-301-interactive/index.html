@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCNA 200-301 Interactive Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+  <div id="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div id="sidebar-header">
+        <div id="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#0d6efd"/>
+            <path d="M6 20L11 12L16 18L21 10L26 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>CCNA 200-301</span>
+        </div>
+        <button id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+          <span id="theme-icon">
+            <svg class="vector-icon" width="18" height="18" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div id="search-wrapper">
+        <input type="text" id="global-search" placeholder="Search topics, protocols, commands..." autocomplete="off">
+        <div id="search-results" class="hidden"></div>
+      </div>
+
+      <nav id="module-nav">
+        <p class="nav-section-label">Curriculum Domains</p>
+        <button class="nav-btn" data-module="m1">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">1. Network Fundamentals</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m1" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="m2">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">2. Switching & VLANs</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m2" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="m3">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><circle cx="7" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="17" cy="12" r="1.5"></circle><path d="M7 6l5-4 5 4"></path></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">3. IP Routing</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m3" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="m4">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">4. IP Services</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m4" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="m5">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">5. Security Fundamentals</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m5" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="m6">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">6. Automation & Programmability</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="prog-m6" style="width:0%"></div>
+            </div>
+          </div>
+        </button>
+
+        <p class="nav-section-label" style="margin-top:1.25rem;">Exclusive Premium Features</p>
+        <button class="nav-btn" data-module="arena">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">TAC Troubleshooting Arena</span>
+            <span style="font-size:0.7rem;color:var(--danger);font-weight:600;">3 Incident PBQs</span>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="deck">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">v1.1 Study Matrix &amp; Deck</span>
+            <span style="font-size:0.7rem;color:var(--info);font-weight:600;">Headers, Ports &amp; AD</span>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="library">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">Deep-Reading Codex &amp; RFCs</span>
+            <span style="font-size:0.7rem;color:var(--success);font-weight:600;">6 In-Depth Papers</span>
+          </div>
+        </button>
+        <button class="nav-btn" data-module="appendix">
+          <span class="nav-icon">
+            <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="13" y2="11"></line></svg>
+          </span>
+          <div class="nav-content">
+            <span class="nav-title">Appendix &amp; Terms A-Z</span>
+            <span style="font-size:0.7rem;color:var(--cisco-blue);font-weight:600;">145 Researched Terms</span>
+          </div>
+        </button>
+      </nav>
+
+      <div id="sidebar-footer">
+        <div id="overall-progress">
+          <svg class="progress-ring" width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="24" stroke="var(--border)" stroke-width="5" fill="none"/>
+            <circle cx="30" cy="30" r="24" stroke="#0d6efd" stroke-width="5" fill="none"
+              stroke-dasharray="150.8" stroke-dashoffset="150.8"
+              id="overall-ring" stroke-linecap="round"
+              transform="rotate(-90 30 30)"/>
+          </svg>
+          <div>
+            <div id="overall-pct">0%</div>
+            <div style="font-size:0.7rem;color:var(--muted)">Overall Progress</div>
+          </div>
+        </div>
+        <button id="final-exam-btn" class="btn btn-primary">
+          <svg class="vector-icon" width="18" height="18" viewBox="0 0 24 24" style="margin-right:0.4rem;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          Final Practice Exam
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main">
+      <div id="topbar">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg class="vector-icon" width="20" height="20" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h1 id="page-title">Welcome to CCNA 200-301</h1>
+      </div>
+      <div id="content">
+        <!-- Welcome screen -->
+        <div id="welcome-screen">
+          <div class="welcome-hero">
+            <h2>CCNA 200-301 Interactive Learning Portal</h2>
+            <p>Master Cisco networking through interactive vector diagrams, real-time packet flow animations, hands-on virtual CLI labs, and adaptive certification quizzes.</p>
+            <div class="welcome-stats" id="welcome-stats"></div>
+            <div class="module-cards" id="module-cards">
+              <div class="module-card" data-module="m1">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h3>1. Network Fundamentals</h3>
+                <p>OSI 7-Layer Model, TCP/IP, IP Subnetting Calculator, VLSM, & Topologies</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m1"></div></div>
+              </div>
+              <div class="module-card" data-module="m2">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                </div>
+                <h3>2. Switching & VLANs</h3>
+                <p>VLAN Topologies, 802.1Q Trunking, Spanning Tree Protocol (STP), & EtherChannel</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m2"></div></div>
+              </div>
+              <div class="module-card" data-module="m3">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><circle cx="7" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="17" cy="12" r="1.5"></circle><path d="M7 6l5-4 5 4"></path></svg>
+                </div>
+                <h3>3. IP Routing</h3>
+                <p>Routing Tables, Static Routes, OSPFv2 Convergence, Dijkstra SPF, & HSRP</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m3"></div></div>
+              </div>
+              <div class="module-card" data-module="m4">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <h3>4. IP Services</h3>
+                <p>DHCP DORA Process, NAT/PAT Address Translation, NTP, QoS, & SSH</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m4"></div></div>
+              </div>
+              <div class="module-card" data-module="m5">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>5. Security Fundamentals</h3>
+                <p>Standard & Extended ACLs, Switch Port Security, DHCP Snooping, DAI, & AAA</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m5"></div></div>
+              </div>
+              <div class="module-card" data-module="m6">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+                </div>
+                <h3>6. Automation & Programmability</h3>
+                <p>SDN Architecture, REST APIs, JSON/YAML/XML Serialization, & Ansible</p>
+                <div class="mc-progress"><div class="mc-bar" id="wc-prog-m6"></div></div>
+              </div>
+              <div class="module-card" data-module="appendix" style="border-left:3px solid var(--cisco-blue);">
+                <div class="mc-icon">
+                  <svg class="vector-icon" viewBox="0 0 24 24" style="stroke:var(--cisco-blue);"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="13" y2="11"></line></svg>
+                </div>
+                <h3>Appendix: Terms &amp; Environment Guide</h3>
+                <p>145 in-depth definitions, everyday analogies, RFC standards, Cisco CLI, and environment guide.</p>
+                <div class="mc-progress"><div class="mc-bar" style="width:100%;background:var(--cisco-blue);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Right-Edge Knowledge Inspector & Droppable Bar (Zero Emojis) -->
+  <div id="floating-inspector-dock" class="floating-inspector-dock docked-right collapsed" aria-label="Knowledge Inspector &amp; Droppable Bar">
+    <!-- Hovering Right Tab (Visible when collapsed) -->
+    <button id="inspector-tab" class="inspector-hover-tab" title="Click or hover to expand Knowledge Inspector" aria-label="Toggle Knowledge Inspector">
+      <div class="tab-glow-pulse"></div>
+      <div class="tab-icon">
+        <svg class="vector-icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+      </div>
+      <span class="tab-vertical-text">INSPECTOR</span>
+      <span class="tab-badge" id="inspector-history-count">0</span>
+    </button>
+
+    <!-- Floating Draggable & Droppable Panel -->
+    <div id="inspector-panel" class="inspector-panel" role="region" aria-label="Inspector Panel Content">
+      <!-- Drag Handle & Controls Bar -->
+      <div class="inspector-header">
+        <div class="inspector-drag-indicator" id="inspector-drag-handle" title="Grab here to drag &amp; drop floating bar anywhere">
+          <svg class="vector-icon drag-grip-icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="9" cy="19" r="1.5"></circle><circle cx="15" cy="5" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="15" cy="19" r="1.5"></circle></svg>
+          <span class="drag-title">CCNA Dissector Dock</span>
+        </div>
+        <div class="inspector-controls">
+          <button class="insp-btn" id="insp-pin-btn" title="Pin Open (Disable auto-collapse)" aria-label="Pin open">
+            <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="9"></line><line x1="12" y1="15" x2="12" y2="22"></line><line x1="2" y1="12" x2="9" y2="12"></line><line x1="15" y1="12" x2="22" y2="12"></line></svg>
+          </button>
+          <button class="insp-btn" id="insp-dock-btn" title="Snap to Right Edge" aria-label="Snap to right edge">
+            <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line><polyline points="10 9 13 12 10 15"></polyline></svg>
+          </button>
+          <button class="insp-btn" id="insp-clear-btn" title="Clear Active Note" aria-label="Clear active note">
+            <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+          <button class="insp-btn close-btn" id="insp-close-btn" title="Collapse into Tab" aria-label="Collapse inspector">
+            <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="inspector-nav-tabs">
+        <button class="insp-tab-btn active" data-tab="active-note">
+          <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Active Note
+        </button>
+        <button class="insp-tab-btn" data-tab="cheat-sheet">
+          <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="13" y2="16"></line></svg>
+          Cheat-Sheets
+        </button>
+        <button class="insp-tab-btn" data-tab="history-stack">
+          <svg class="vector-icon" width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Stack (<span id="insp-history-count-tab">0</span>)
+        </button>
+      </div>
+
+      <!-- Inspector Body Scrollable Container -->
+      <div class="inspector-body">
+        <!-- View 1: Active Inspected Note -->
+        <div id="insp-view-note" class="insp-tab-view active">
+          <div id="insp-active-container">
+            <!-- Empty Placeholder -->
+            <div class="insp-empty-placeholder">
+              <div class="insp-empty-icon">
+                <svg class="vector-icon" width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              </div>
+              <h4>Interactive Inspector Ready</h4>
+              <p>Hover over or click any vector node (SYN/ACK, Trunk, STP Port, OSPF Router, NAT Gateway) to drop real-time dissections and TAC tips here.</p>
+              <div class="insp-quick-chips">
+                <span class="insp-chip" data-sample="tcp-syn">Inspect TCP SYN</span>
+                <span class="insp-chip" data-sample="dot1q">Inspect 802.1Q</span>
+                <span class="insp-chip" data-sample="ospf">Inspect OSPF SPF</span>
+                <span class="insp-chip" data-sample="pat">Inspect NAT/PAT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Quick Cheat Sheets (Drop-Down reference tables) -->
+        <div id="insp-view-cheat" class="insp-tab-view hidden">
+          <div class="cheat-sheets-wrapper" id="cheat-sheets-wrapper"></div>
+        </div>
+
+        <!-- View 3: History Stack -->
+        <div id="insp-view-history" class="insp-tab-view hidden">
+          <div id="insp-history-list" class="insp-history-list"></div>
+        </div>
+      </div>
+
+      <!-- Droppable Drop Target Zone -->
+      <div class="inspector-drop-zone" id="inspector-drop-zone">
+        <svg class="vector-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>Droppable Bar: Drag &amp; drop to reposition or click vectors to drop notes here</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Vector Study Reaction Dock (Zero Emojis) -->
+  <div id="emoji-reaction-bar" aria-label="Interactive Study Reactions">
+    <span class="reaction-label">Status:</span>
+    <button class="reaction-btn" data-reaction="idea" data-tip="Understood Concept" aria-label="Understood">
+      <svg class="vector-icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path></svg>
+    </button>
+    <button class="reaction-btn" data-reaction="target" data-tip="Mastered Topic" aria-label="Mastered">
+      <svg class="vector-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+    </button>
+    <button class="reaction-btn" data-reaction="flag" data-tip="Flag for Review" aria-label="Review">
+      <svg class="vector-icon" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"></path></svg>
+    </button>
+    <button class="reaction-btn" data-reaction="speed" data-tip="Fast Track" aria-label="Fast Track">
+      <svg class="vector-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    </button>
+    <button class="reaction-btn" data-reaction="refresh" data-tip="Reset & Practice" aria-label="Refresh">
+      <svg class="vector-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="labs/cli-engine.js"></script>
+  <script src="modules/m1-fundamentals.js"></script>
+  <script src="modules/m2-switching.js"></script>
+  <script src="modules/m3-routing.js"></script>
+  <script src="modules/m4-services.js"></script>
+  <script src="modules/m5-security.js"></script>
+  <script src="modules/m6-automation.js"></script>
+  <script src="modules/arena.js"></script>
+  <script src="modules/deck.js"></script>
+  <script src="modules/library.js"></script>
+  <script src="modules/appendix.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
