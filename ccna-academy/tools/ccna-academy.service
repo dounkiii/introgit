@@ -1,0 +1,10 @@
+# Linux: ~/.config/systemd/user/ にコピーし、パスを直して
+#   systemctl --user enable --now ccna-academy && loginctl enable-linger
+[Unit]
+Description=CCNA Visual Academy
+[Service]
+WorkingDirectory=%h/introgit/ccna-academy
+ExecStart=/usr/bin/env node server/server.mjs
+Restart=on-failure
+[Install]
+WantedBy=default.target

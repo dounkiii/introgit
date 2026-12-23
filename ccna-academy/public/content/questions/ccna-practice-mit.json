@@ -1,0 +1,4585 @@
+{
+ "source": {
+  "id": "ccna-practice-mit",
+  "name": "CCNA-Practice (原作: Onesayi/ccna-simulator)",
+  "url": "https://github.com/MohammedAlghunaymi/CCNA-Practice",
+  "license": "MIT",
+  "ai": true,
+  "note": "上流ではレビュー状態が「pending」で、人間による技術的正確性の確認(sign-off)は未完了です(review/batches/upstream.json、README)。READMEは、問題がオリジナル作品ではなくOnesayi/ccna-simulator(コミット6efca4f)から採用しv1.1の目標IDに付け替えたものと明記しています。AI利用はどちらのREADMEにも明記されていません。ただし原作リポジトリにはclaude/ブランチのマージコミットと、Claude Docを参照する設計文書があるため、AI支援で作成された可能性があると判断しています(推定であり未確認)。日本語訳はAI(Claude)による翻訳で、人間の校閲は受けていません。採用元のデータでは経路表の図が欠落していた3問(mit-up-lpm-24、mit-up-lpm-25、mit-up-lpm-default)は、原作のソースから経路表をexhibitとして復元しました。"
+ },
+ "questions": [
+  {
+   "id": "mit-up-apipa",
+   "type": "single",
+   "obj": "1.7",
+   "difficulty": 2,
+   "q": "IPアドレスを自動的に取得するよう設定されたWindows PCに、169.254.33.7と表示されています。このことから何がわかりますか?",
+   "options": [
+    "このPCのDNSサーバーに到達できない",
+    "このPCはDHCPサーバーから応答を一度も受け取れなかった",
+    "DHCPサーバーが意図的にリンクローカルアドレスをリースした",
+    "LAN上でアドレスが重複している"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "169.254.0.0/16はAPIPAです。WindowsはDHCPの探索に失敗するとこの範囲からアドレスを選ぶため、DHCPサーバーやリレーまでの経路を確認します。",
+   "en": {
+    "q": "A Windows PC set to obtain an address automatically shows 169.254.33.7. What does that tell you?",
+    "options": [
+     "Its DNS server is unreachable",
+     "It never got a reply from a DHCP server",
+     "The DHCP server leased it a link-local address on purpose",
+     "It has a duplicate address on the LAN"
+    ],
+    "explanation": "169.254.0.0/16 is APIPA. Windows picks one when DHCP discovery fails, so look at the path to the DHCP server or the relay."
+   }
+  },
+  {
+   "id": "mit-up-cable-copper-distance",
+   "type": "single",
+   "obj": "1.3.a",
+   "difficulty": 2,
+   "q": "Cat 5eまたはCat 6の銅線ケーブルを使う1000BASE-Tの、最大セグメント長はどれですか?",
+   "options": [
+    "55メートル",
+    "185メートル",
+    "500メートル",
+    "100メートル"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "1 Gbpsまでのツイストペアイーサネットの規定長は100 mです。それより長い距離には、光ファイバーか中間にスイッチが必要です。",
+   "en": {
+    "q": "What is the maximum segment length for 1000BASE-T over Cat 5e or Cat 6 copper?",
+    "options": [
+     "55 metres",
+     "185 metres",
+     "500 metres",
+     "100 metres"
+    ],
+    "explanation": "Twisted-pair Ethernet up to 1 Gbps is rated for 100 m. Longer runs need fiber or a switch in between."
+   }
+  },
+  {
+   "id": "mit-up-cable-crossover",
+   "type": "single",
+   "obj": "1.3.b",
+   "difficulty": 2,
+   "q": "Auto MDI-Xに対応していない古いスイッチ2台を銅線ケーブルで接続します。リンクがアップするのはどのケーブルですか?",
+   "options": [
+    "ロールオーバーケーブル",
+    "シリアルDCEケーブル",
+    "クロスケーブル",
+    "ストレートケーブル"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "同種の機器同士(スイッチ-スイッチ、PC-PC)はクロスケーブル、異種の機器(PC-スイッチ)はストレートケーブルを使います。最近の機器はAuto MDI-Xによりこの問題がありません。",
+   "en": {
+    "q": "Two older switches without Auto MDI-X are cabled together with copper. Which cable brings the link up?",
+    "options": [
+     "A rollover cable",
+     "A serial DCE cable",
+     "A crossover cable",
+     "A straight-through cable"
+    ],
+    "explanation": "Like devices (switch to switch, PC to PC) need a crossover; unlike devices (PC to switch) use straight-through. Auto MDI-X removes the issue on modern gear."
+   }
+  },
+  {
+   "id": "mit-up-cable-fiber",
+   "type": "single",
+   "obj": "1.3.a",
+   "difficulty": 2,
+   "q": "光ファイバーについて正しい記述はどれですか?",
+   "options": [
+    "シングルモードファイバーはマルチモードよりコアが細く、より遠くまで届く",
+    "マルチモードファイバーは多くのモードを伝送するため、より遠くまで届く",
+    "シングルモードファイバーは安価なLED送信機を使う",
+    "光ファイバーは銅線と同じく100メートルが上限である"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "シングルモードは細いコアとレーザーを使い数km以上に届きます。マルチモードはコアが太く光学部品が安価ですが、到達距離は短くなります。",
+   "en": {
+    "q": "Which statement about fiber is true?",
+    "options": [
+     "Single-mode fiber has a narrower core and reaches farther than multimode",
+     "Multimode fiber reaches farther because it carries more modes",
+     "Single-mode fiber uses cheaper LED transmitters",
+     "Fiber is limited to 100 metres like copper"
+    ],
+    "explanation": "Single-mode uses a small core and lasers for kilometres of reach; multimode has a wider core, cheaper optics and shorter reach."
+   }
+  },
+  {
+   "id": "mit-up-cable-late-collisions",
+   "type": "single",
+   "obj": "1.4",
+   "difficulty": 2,
+   "q": "リンクの片側でshow interfacesを実行すると、late collisions(レイトコリジョン)が増え続けています。最も可能性の高い原因は何ですか?",
+   "options": [
+    "ネイティブVLANの不一致",
+    "MTUの不一致",
+    "デュプレックスの不一致",
+    "速度の不一致"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "半二重側ではレイトコリジョンが、全二重側ではCRCエラーやruntが記録されます。速度の不一致であれば、リンクはダウンしたままになります。",
+   "en": {
+    "q": "show interfaces on one end of a link shows late collisions climbing. What is the most likely cause?",
+    "options": [
+     "A native VLAN mismatch",
+     "An MTU mismatch",
+     "A duplex mismatch",
+     "A speed mismatch"
+    ],
+    "explanation": "The half-duplex side sees late collisions while the full-duplex side logs CRC errors and runts. A speed mismatch would keep the link down instead."
+   }
+  },
+  {
+   "id": "mit-up-client-linux-ip",
+   "type": "single",
+   "obj": "1.10",
+   "difficulty": 2,
+   "q": "Linuxホストで、インターフェイスに割り当てられたIPアドレスを表示するコマンドはどれですか?",
+   "options": [
+    "show ip interface brief",
+    "netsh interface ip show config",
+    "ip address show",
+    "ipconfig /all"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Linuxではip address(または古いifconfig)を使います。ipconfigとnetshはWindows、show ip interface briefはCisco IOSのコマンドです。",
+   "en": {
+    "q": "On a Linux host, which command shows the IP addresses assigned to its interfaces?",
+    "options": [
+     "show ip interface brief",
+     "netsh interface ip show config",
+     "ip address show",
+     "ipconfig /all"
+    ],
+    "explanation": "ip address (or the older ifconfig) is the Linux tool. ipconfig and netsh are Windows; show ip interface brief is Cisco IOS."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-renew-windows",
+   "type": "single",
+   "obj": "1.10",
+   "difficulty": 2,
+   "q": "PCからDHCPサーバーへ、もう一度リースを要求させるWindowsコマンドはどれですか?",
+   "options": [
+    "ipconfig /release",
+    "ipconfig /flushdns",
+    "arp -d *",
+    "ipconfig /renew"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "/releaseはリースを返却し、/renewは要求を開始します。/flushdnsとarp -dはキャッシュを消去するだけで、アドレスは変わりません。",
+   "en": {
+    "q": "Which Windows command makes a PC ask its DHCP server for a lease again?",
+    "options": [
+     "ipconfig /release",
+     "ipconfig /flushdns",
+     "arp -d *",
+     "ipconfig /renew"
+    ],
+    "explanation": "/release gives the lease back; /renew starts the request. /flushdns and arp -d clear caches but do not touch the address."
+   }
+  },
+  {
+   "id": "mit-up-extended-ping",
+   "type": "single",
+   "obj": "1.4",
+   "difficulty": 2,
+   "q": "リモートネットワークがR1のLANインターフェイスへの戻りルートを持っているかを確認します。R1からのpingの送信元を指定できるのはどれですか?",
+   "options": [
+    "拡張ping(sourceオプションを付けたping)",
+    "標準のping",
+    "show ip route",
+    "show cdp neighbors"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "通常のpingは出力インターフェイスを送信元にします。送信元をLAN側アドレスにすれば、そのサブネットへの戻り経路も確認できます。",
+   "en": {
+    "q": "You want to test whether a remote network has a route back to R1’s LAN interface. Which tool lets you set the source of a ping from R1?",
+    "options": [
+     "An extended ping (ping with the source option)",
+     "A standard ping",
+     "show ip route",
+     "show cdp neighbors"
+    ],
+    "explanation": "A normal ping is sourced from the exit interface. Sourcing it from the LAN address proves the return path to that subnet too."
+   }
+  },
+  {
+   "id": "mit-up-interface-admin-down",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "show ip interface briefで、Gi0/1が「administratively down / down」と表示されています。解決策はどれですか?",
+   "options": [
+    "そのインターフェイスでno shutdownを実行する",
+    "ケーブルを交換する",
+    "両端のデュプレックスを一致させる",
+    "IPアドレスを追加する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "administratively downは、設定でインターフェイスがshutdownされていることを意味します。ルーターのインターフェイスは初期状態でこうなっています。",
+   "en": {
+    "q": "show ip interface brief lists Gi0/1 as \"administratively down / down\". What fixes it?",
+    "options": [
+     "no shutdown on the interface",
+     "Replacing the cable",
+     "Matching the duplex on both ends",
+     "Adding an IP address"
+    ],
+    "explanation": "Administratively down means the interface is shut down in the configuration. Router interfaces start that way."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-broadcast-26",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "172.16.45.70/26を含むサブネットのブロードキャストアドレスはどれですか?",
+   "options": [
+    "172.16.45.127",
+    "172.16.45.63",
+    "172.16.45.128",
+    "172.16.45.255"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "/26は第4オクテットが64刻み(.0、.64、.128、.192)になります。ホスト.70は.64のブロックに属し、その最後のアドレス.127がブロードキャストアドレスです。",
+   "en": {
+    "q": "What is the broadcast address of the subnet that contains 172.16.45.70/26?",
+    "options": [
+     "172.16.45.127",
+     "172.16.45.63",
+     "172.16.45.128",
+     "172.16.45.255"
+    ],
+    "explanation": "A /26 moves in blocks of 64 in the last octet: .0, .64, .128, .192. Host .70 sits in the .64 block, whose last address, .127, is the broadcast."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-gateway-outside",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "あるPCは10.1.1.200/25、デフォルトゲートウェイ10.1.1.1に設定されています。同じサブネット内のホストには到達できますが、その外には到達できません。何が間違っていますか?",
+   "options": [
+    "ゲートウェイがPCのサブネット内にない",
+    "/25のマスクは10.xのアドレスには使えない",
+    "サブネットの外へ出るには、PCにDNSサーバーが必要である",
+    "10.1.1.200はそのサブネットのブロードキャストアドレスである"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "10.1.1.200/25は10.1.1.128/25(ホストは.129~.254)に属します。ゲートウェイ10.1.1.1はもう半分の側にあるため、PCはARPで解決できません。",
+   "en": {
+    "q": "A PC is set to 10.1.1.200/25 with default gateway 10.1.1.1. It can reach hosts in its own subnet but nothing beyond. What is wrong?",
+    "options": [
+     "The gateway is not in the PC’s subnet",
+     "The /25 mask is invalid for a 10.x address",
+     "The PC needs a DNS server to leave the subnet",
+     "10.1.1.200 is the broadcast address of its subnet"
+    ],
+    "explanation": "10.1.1.200/25 belongs to 10.1.1.128/25 (hosts .129 to .254). The gateway 10.1.1.1 is in the other half, so the PC cannot ARP for it."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-hosts-27",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "/27のサブネットで、ホストに割り当てできるアドレスはいくつですか?",
+   "options": [
+    "62",
+    "30",
+    "32",
+    "14"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "/27はホスト部が5ビットです。2^5 = 32個からネットワークアドレスとブロードキャストアドレスを引くと、使用できるホストは30個です。",
+   "en": {
+    "q": "How many addresses can be assigned to hosts in a /27 subnet?",
+    "options": [
+     "62",
+     "30",
+     "32",
+     "14"
+    ],
+    "explanation": "A /27 leaves 5 host bits: 2^5 = 32 addresses, minus the network and broadcast addresses, gives 30 usable hosts."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-mask-22",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "/22のプレフィックスに対応するドット付き10進表記のマスクはどれですか?",
+   "options": [
+    "255.255.248.0",
+    "255.255.254.0",
+    "255.255.255.252",
+    "255.255.252.0"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "22ビットは、最初の2オクテットの16ビットと第3オクテットの6ビットです。11111100 = 252です。",
+   "en": {
+    "q": "Which dotted-decimal mask matches a /22 prefix?",
+    "options": [
+     "255.255.248.0",
+     "255.255.254.0",
+     "255.255.255.252",
+     "255.255.252.0"
+    ],
+    "explanation": "Twenty-two bits is 16 bits for the first two octets plus 6 in the third: 11111100 = 252."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-private",
+   "type": "single",
+   "obj": "1.7",
+   "difficulty": 2,
+   "q": "プライベート(RFC 1918)アドレスはどれですか?",
+   "options": [
+    "11.0.0.1",
+    "172.20.14.1",
+    "172.32.1.1",
+    "192.169.10.1"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "プライベートアドレスの範囲は10.0.0.0/8、172.16.0.0/12(172.16.0.0~172.31.255.255)、192.168.0.0/16です。172.32.x.xは/12の範囲からわずかに外れます。",
+   "en": {
+    "q": "Which address is a private (RFC 1918) address?",
+    "options": [
+     "11.0.0.1",
+     "172.20.14.1",
+     "172.32.1.1",
+     "192.169.10.1"
+    ],
+    "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.32.x.x falls just outside the /12."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-smallest-prefix",
+   "type": "single",
+   "obj": "1.6",
+   "difficulty": 2,
+   "q": "あるVLANには50台分のホストアドレスが必要です。アドレスの無駄が最も少ないプレフィックス長はどれですか?",
+   "options": [
+    "/26",
+    "/25",
+    "/27",
+    "/28"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "/27は30ホストしか収容できません。/26は62ホストで、50台が収まる最小のブロックです。",
+   "en": {
+    "q": "A VLAN needs room for 50 hosts. Which prefix length wastes the fewest addresses?",
+    "options": [
+     "/26",
+     "/25",
+     "/27",
+     "/28"
+    ],
+    "explanation": "A /27 offers only 30 hosts. A /26 offers 62, the smallest block that fits 50."
+   }
+  },
+  {
+   "id": "mit-up-ipv4-ttl",
+   "type": "single",
+   "obj": "1.4",
+   "difficulty": 2,
+   "q": "ルーターはパケットを転送するとき、IPv4のTTLフィールドをどう処理しますか?",
+   "options": [
+    "1減らし、0になった場合はパケットを破棄する",
+    "255にリセットする",
+    "ホップ数を数えるために1増やす",
+    "変更しない"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "TTLは、ルーティングループでパケットが永遠に回り続けるのを防ぎます。tracerouteは、TTLが0になったときにルーターが送るICMP Time Exceededメッセージを利用します。",
+   "en": {
+    "q": "What does a router do with the IPv4 TTL field when it forwards a packet?",
+    "options": [
+     "Decrements it by 1 and drops the packet if it reaches 0",
+     "Resets it to 255",
+     "Increments it by 1 to count hops",
+     "Leaves it unchanged"
+    ],
+    "explanation": "TTL stops routing loops from circulating packets forever. Traceroute relies on the ICMP Time Exceeded messages routers send when it hits 0."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-compress",
+   "type": "single",
+   "obj": "1.8",
+   "difficulty": 2,
+   "q": "2001:0db8:0000:0000:0000:ff00:0042:8329の、最も短い正しい表記はどれですか?",
+   "options": [
+    "2001:db8:::ff00:42:8329",
+    "2001:db8::ff00::42:8329",
+    "2001:db8::ff00:42:8329",
+    "2001:db8::ff:42:8329"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "各ブロックの先頭の0を省略し(0db8はdb8、0042は42)、連続する全0のブロックを1か所だけ::に置き換えます。後ろの0(ff00)は残り、::は1回しか使えません。",
+   "en": {
+    "q": "What is the shortest valid way to write 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+    "options": [
+     "2001:db8:::ff00:42:8329",
+     "2001:db8::ff00::42:8329",
+     "2001:db8::ff00:42:8329",
+     "2001:db8::ff:42:8329"
+    ],
+    "explanation": "Drop leading zeros in each quartet (0db8 to db8, 0042 to 42) and replace one run of all-zero quartets with ::. Trailing zeros (ff00) stay, and :: may appear only once."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-eui64",
+   "type": "single",
+   "obj": "1.9.d",
+   "difficulty": 2,
+   "q": "MACアドレス0011.2233.4455を持つルーターインターフェイスに、ipv6 address 2001:db8:1:1::/64 eui-64を設定しました。生成されるアドレスはどれですか?",
+   "options": [
+    "2001:db8:1:1:211:22fe:ff33:4455",
+    "2001:db8:1:1:211:22ff:fe33:4455",
+    "2001:db8:1:1:11:22ff:fe33:4455",
+    "2001:db8:1:1:211:2233:fffe:4455"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "MACアドレスを半分に分け、中央にFFFEを挿入し(0011.22FF.FE33.4455)、最初のバイトの7ビット目を反転します。00は02になります。",
+   "en": {
+    "q": "A router interface has MAC 0011.2233.4455 and is configured with ipv6 address 2001:db8:1:1::/64 eui-64. Which address does it build?",
+    "options": [
+     "2001:db8:1:1:211:22fe:ff33:4455",
+     "2001:db8:1:1:211:22ff:fe33:4455",
+     "2001:db8:1:1:11:22ff:fe33:4455",
+     "2001:db8:1:1:211:2233:fffe:4455"
+    ],
+    "explanation": "Split the MAC in half, insert FFFE in the middle (0011.22FF.FE33.4455), then flip the 7th bit of the first byte: 00 becomes 02."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-link-local",
+   "type": "single",
+   "obj": "1.9.a",
+   "difficulty": 2,
+   "q": "IPv6のリンクローカルアドレスは、どのプレフィックスから割り当てられますか?",
+   "options": [
+    "FE80::/10",
+    "FC00::/7",
+    "FF02::/16",
+    "2000::/3"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "リンクローカルはFE80::/10で、ルーティングされません。FC00::/7はユニークローカル、FF02::/16はリンクローカルスコープのマルチキャスト、2000::/3はグローバルユニキャストです。",
+   "en": {
+    "q": "Which prefix do IPv6 link-local addresses come from?",
+    "options": [
+     "FE80::/10",
+     "FC00::/7",
+     "FF02::/16",
+     "2000::/3"
+    ],
+    "explanation": "Link-local is FE80::/10 and never routed. FC00::/7 is unique local, FF02::/16 link-scope multicast, and 2000::/3 global unicast."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-multicast-all-nodes",
+   "type": "single",
+   "obj": "1.9.c",
+   "difficulty": 2,
+   "q": "IPv4のブロードキャストのように、ローカルリンク上のすべてのノードに届くIPv6アドレスはどれですか?",
+   "options": [
+    "FF02::1",
+    "FF02::2",
+    "FE80::1",
+    "::1"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "FF02::1は全ノード、FF02::2は全ルーターです。::1はループバックで、IPv6にブロードキャストはありません。",
+   "en": {
+    "q": "Which IPv6 address reaches every node on the local link, much like an IPv4 broadcast?",
+    "options": [
+     "FF02::1",
+     "FF02::2",
+     "FE80::1",
+     "::1"
+    ],
+    "explanation": "FF02::1 is all nodes, FF02::2 all routers. ::1 is loopback; IPv6 has no broadcast."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-ndp",
+   "type": "single",
+   "obj": "1.9.b",
+   "difficulty": 2,
+   "q": "IPv6にはARPがありません。ホストが隣接ノードのMACアドレスを知るために、代わりに使うメッセージはどれですか?",
+   "options": [
+    "ICMPv6のNeighbor SolicitationとNeighbor Advertisement",
+    "ICMPv6のRouter SolicitationとRouter Advertisement",
+    "DHCPv6のSolicitとAdvertise",
+    "IPv6上のブロードキャストARP"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ARPの代わりはNDPです。NSを対象の要請ノードマルチキャストアドレスへ送り、対象がNAで応答します。",
+   "en": {
+    "q": "IPv6 has no ARP. Which messages does a host use instead to learn a neighbor’s MAC address?",
+    "options": [
+     "ICMPv6 Neighbor Solicitation and Neighbor Advertisement",
+     "ICMPv6 Router Solicitation and Router Advertisement",
+     "DHCPv6 Solicit and Advertise",
+     "Broadcast ARP over IPv6"
+    ],
+    "explanation": "NDP replaces ARP: an NS goes to the target’s solicited-node multicast address and the target answers with an NA."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-slaac",
+   "type": "single",
+   "obj": "1.8",
+   "difficulty": 2,
+   "q": "SLAACを使うよう設定されたホストに、リンクローカルアドレスしかありません。本来、グローバルプレフィックスはどこから学習するはずでしたか?",
+   "options": [
+    "自身のMACアドレス",
+    "ゲートウェイからのNeighbor Advertisement",
+    "同じリンク上のルーターからのRouter Advertisement",
+    "DHCPv6サーバーのリース"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "SLAACのホストは、Router Advertisementから/64のプレフィックスを取得します。RAがなければ(例: ルーターでipv6 unicast-routingがない)、グローバルアドレスは得られません。",
+   "en": {
+    "q": "A host set for SLAAC has only a link-local address. Where should it have learned its global prefix from?",
+    "options": [
+     "Its own MAC address",
+     "A Neighbor Advertisement from its gateway",
+     "A Router Advertisement from a router on its link",
+     "A DHCPv6 server lease"
+    ],
+    "explanation": "SLAAC hosts take the /64 prefix from Router Advertisements. No RA (for example, a router without ipv6 unicast-routing) means no global address."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-ula",
+   "type": "single",
+   "obj": "1.9.a",
+   "difficulty": 2,
+   "q": "IPv4のRFC 1918プライベートアドレスに相当する役割を持つIPv6アドレスはどれですか?",
+   "options": [
+    "FC00::/7のユニークローカルアドレス",
+    "FE80::/10のリンクローカルアドレス",
+    "2000::/3のグローバルユニキャストアドレス",
+    "FF00::/8のエニーキャストアドレス"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ユニークローカルアドレス(実際にはFDxx::)は、組織内ではルーティングできますが、プライベートIPv4と同様にISPでは破棄されます。",
+   "en": {
+    "q": "Which IPv6 addresses play the role that RFC 1918 private addresses play in IPv4?",
+    "options": [
+     "Unique local addresses in FC00::/7",
+     "Link-local addresses in FE80::/10",
+     "Global unicast addresses in 2000::/3",
+     "Anycast addresses in FF00::/8"
+    ],
+    "explanation": "Unique local addresses (in practice FDxx::) are routable inside an organisation but dropped by ISPs, like private IPv4."
+   }
+  },
+  {
+   "id": "mit-up-packet-dst-mac",
+   "type": "single",
+   "obj": "1.1.b",
+   "difficulty": 2,
+   "q": "PC1が別のサブネットにあるサーバーへパケットを送ります。PC1から送出されるフレームの宛先MACアドレスはどれですか?",
+   "options": [
+    "ブロードキャストアドレスFFFF.FFFF.FFFF",
+    "PC1が接続されているスイッチのMACアドレス",
+    "PC1のデフォルトゲートウェイのMACアドレス",
+    "サーバーのMACアドレス"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "IPアドレスはエンドツーエンドで変わりませんが、レイヤ2の情報はホップごとに書き換えられます。宛先がリモートの場合、最初のフレームはゲートウェイ宛てになります。",
+   "en": {
+    "q": "PC1 sends a packet to a server in another subnet. What destination MAC address does the frame leaving PC1 carry?",
+    "options": [
+     "The broadcast address FFFF.FFFF.FFFF",
+     "The MAC address of the switch PC1 is connected to",
+     "The MAC address of PC1’s default gateway",
+     "The server’s MAC address"
+    ],
+    "explanation": "The IP addresses stay end to end, but each Layer 2 hop is rewritten. A remote destination means the first frame goes to the gateway."
+   }
+  },
+  {
+   "id": "mit-up-spine-leaf",
+   "type": "single",
+   "obj": "1.2.c",
+   "difficulty": 2,
+   "q": "スパイン・リーフ型データセンター設計を説明しているルールはどれですか?",
+   "options": [
+    "すべてのリーフスイッチがすべてのスパインスイッチに接続し、サーバーはリーフにのみ接続する",
+    "スパインスイッチ同士がフルメッシュで接続する",
+    "冗長性のためにリーフスイッチ同士が接続する",
+    "遅延を最小にするためにサーバーはスパインに接続する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "どのサーバー間も同じホップ数になるため、仮想マシン間の大量のEast-Westトラフィックに適しています。",
+   "en": {
+    "q": "Which rule describes a spine-leaf data centre design?",
+    "options": [
+     "Every leaf switch connects to every spine switch, and servers connect only to leaves",
+     "Spine switches connect to each other in a full mesh",
+     "Leaf switches connect to each other for redundancy",
+     "Servers connect to spines for the lowest latency"
+    ],
+    "explanation": "Any server is the same number of hops from any other, which suits heavy east-west traffic between virtual machines."
+   }
+  },
+  {
+   "id": "mit-up-switch-learns-source",
+   "type": "single",
+   "obj": "1.13.a",
+   "difficulty": 2,
+   "q": "スイッチがMACアドレステーブルを構築するために使うアドレスはどれですか?",
+   "options": [
+    "パケットの送信元IPアドレス",
+    "CDPで通知されたMACアドレス",
+    "受信したフレームの送信元MACアドレス",
+    "受信したフレームの宛先MACアドレス"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "スイッチは、送信元フィールドと受信ポートからMACアドレスの場所を学習し、宛先を検索して転送します。",
+   "en": {
+    "q": "Which address does a switch use to build its MAC address table?",
+    "options": [
+     "The source IP address of packets",
+     "MAC addresses announced by CDP",
+     "The source MAC address of frames it receives",
+     "The destination MAC address of frames it receives"
+    ],
+    "explanation": "Switches learn where a MAC lives from the source field and the arriving port, then forward by looking up the destination."
+   }
+  },
+  {
+   "id": "mit-up-switch-unknown-unicast",
+   "type": "single",
+   "obj": "1.13.a",
+   "difficulty": 2,
+   "q": "スイッチが、宛先MACアドレスがMACアドレステーブルにないフレームを受信しました。スイッチはどうしますか?",
+   "options": [
+    "デフォルトゲートウェイにのみ転送する",
+    "受信ポートを除く、同じVLAN内のすべてのポートへフラッディングする",
+    "破棄する",
+    "宛先を調べるためにARP要求を送る"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "不明なユニキャストはVLAN内にフラッディングされます。スイッチはすべてのフレームから送信元MACを学習するため、応答によってテーブルが埋まります。",
+   "en": {
+    "q": "A switch receives a frame whose destination MAC address is not in its MAC address table. What does it do?",
+    "options": [
+     "Forwards it to the default gateway only",
+     "Floods it out every port in the same VLAN except the one it arrived on",
+     "Drops it",
+     "Sends an ARP request for the destination"
+    ],
+    "explanation": "Unknown unicast is flooded within the VLAN. The switch learns the source MAC from every frame, so the reply fills in the table."
+   }
+  },
+  {
+   "id": "mit-up-tcp-handshake",
+   "type": "single",
+   "obj": "1.5",
+   "difficulty": 2,
+   "q": "TCPの3ウェイハンドシェイクを構成するメッセージを、順番どおりに示しているのはどれですか?",
+   "options": [
+    "SYN, SYN, ACK",
+    "SYN, SYN-ACK, ACK",
+    "SYN, ACK, FIN",
+    "ACK, SYN, SYN-ACK"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "クライアントがSYNを送り、サーバーがSYN-ACKで応答し、クライアントがACKで確認します。",
+   "en": {
+    "q": "Which messages make up the TCP three-way handshake, in order?",
+    "options": [
+     "SYN, SYN, ACK",
+     "SYN, SYN-ACK, ACK",
+     "SYN, ACK, FIN",
+     "ACK, SYN, SYN-ACK"
+    ],
+    "explanation": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK."
+   }
+  },
+  {
+   "id": "mit-up-traceroute-mechanism",
+   "type": "single",
+   "obj": "1.4",
+   "difficulty": 2,
+   "q": "tracerouteは、経路上の各ルーターをどのように発見しますか?",
+   "options": [
+    "TTLを増やしながらプローブを送り、ICMP Time Exceededを返した機器を並べる",
+    "各ルーターが、通過するパケットに自分のアドレスを追加する",
+    "各ルーターにルーティングテーブルを問い合わせる",
+    "CDPを使ってネクストホップを見つける"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "TTL 1のプローブは1台目、TTL 2は2台目のルーターで期限切れになり、これを宛先が応答するまで繰り返します。",
+   "en": {
+    "q": "How does traceroute discover each router along the path?",
+    "options": [
+     "It sends probes with increasing TTL values and lists who returns ICMP Time Exceeded",
+     "Each router adds its address to the packet as it passes",
+     "It asks each router for its routing table",
+     "It uses CDP to find the next hop"
+    ],
+    "explanation": "A probe with TTL 1 expires at the first router, TTL 2 at the second, and so on, until the destination answers."
+   }
+  },
+  {
+   "id": "mit-up-udp-apps",
+   "type": "single",
+   "obj": "1.5",
+   "difficulty": 2,
+   "q": "UDP上で動作するアプリケーションプロトコルはどれですか?",
+   "options": [
+    "SSH",
+    "HTTPS",
+    "TFTP",
+    "FTP"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "TFTPはUDP 69を使い、確認応答を自身で処理します。FTP、SSH、HTTPSはすべてTCPを使います。",
+   "en": {
+    "q": "Which application protocol runs over UDP?",
+    "options": [
+     "SSH",
+     "HTTPS",
+     "TFTP",
+     "FTP"
+    ],
+    "explanation": "TFTP uses UDP 69 and handles its own acknowledgements. FTP, SSH and HTTPS all use TCP."
+   }
+  },
+  {
+   "id": "mit-up-virt-containers",
+   "type": "single",
+   "obj": "1.12",
+   "difficulty": 2,
+   "q": "コンテナと仮想マシンの主な違いは何ですか?",
+   "options": [
+    "コンテナはホストOSのカーネルを共有し、各VMは独自のゲストOSを実行する",
+    "コンテナにはType 1ハイパーバイザーが必要だが、VMには不要である",
+    "VMはコンテナより起動が速く、メモリ使用量も少ない",
+    "コンテナはホスト間で移動できない"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "コンテナはホストのカーネルを共有するため軽量で起動が速い反面、ホストOSがクラッシュするとすべてのコンテナが影響を受けます。",
+   "en": {
+    "q": "What is the key difference between containers and virtual machines?",
+    "options": [
+     "Containers share the host operating system kernel; each VM runs its own guest OS",
+     "Containers need a Type 1 hypervisor; VMs do not",
+     "VMs start faster and use less memory than containers",
+     "Containers cannot be moved between hosts"
+    ],
+    "explanation": "Because containers share the host kernel they are small and fast to start, but a host OS crash takes every container with it."
+   }
+  },
+  {
+   "id": "mit-up-virt-saas",
+   "type": "single",
+   "obj": "1.2.f",
+   "difficulty": 2,
+   "q": "ある会社はMicrosoft 365をブラウザーで利用し、管理するのはユーザー設定だけです。これはどのクラウドサービスモデルですか?",
+   "options": [
+    "Infrastructure as a Service(IaaS)",
+    "プライベートクラウド",
+    "Software as a Service(SaaS)",
+    "Platform as a Service(PaaS)"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "SaaSは完成したアプリケーションを提供します。PaaSは自分のコードを動かし、IaaSは仮想サーバー、ストレージ、ネットワークを借ります。プライベートクラウドはサービスモデルではなく展開モデルです。",
+   "en": {
+    "q": "A company uses Microsoft 365 in the browser and manages nothing but user settings. Which cloud service model is that?",
+    "options": [
+     "Infrastructure as a Service",
+     "Private cloud",
+     "Software as a Service",
+     "Platform as a Service"
+    ],
+    "explanation": "SaaS delivers finished applications. PaaS hosts your own code; IaaS rents virtual servers, storage and networks. Private cloud is a deployment model, not a service model."
+   }
+  },
+  {
+   "id": "mit-up-virt-type1",
+   "type": "single",
+   "obj": "1.12",
+   "difficulty": 2,
+   "q": "VMware ESXiのようなType 1ハイパーバイザーを説明しているのはどれですか?",
+   "options": [
+    "デスクトップOS上のアプリケーションとして動作する",
+    "すべてのワークロードで1つのカーネルを共有する",
+    "コンテナだけを実行する",
+    "サーバーのハードウェア上で直接動作する"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Type 1(ベアメタル)ハイパーバイザーはハードウェア上で直接動作し、データセンターに適しています。VirtualBoxのようなType 2はホストOSの上で動作します。",
+   "en": {
+    "q": "Which describes a Type 1 hypervisor such as VMware ESXi?",
+    "options": [
+     "It runs as an application on a desktop operating system",
+     "It shares one kernel among all its workloads",
+     "It only runs containers",
+     "It runs directly on the server hardware"
+    ],
+    "explanation": "Type 1 (bare-metal) hypervisors sit on the hardware and suit data centres. Type 2 hypervisors, like VirtualBox, run on top of a host OS."
+   }
+  },
+  {
+   "id": "mit-up-aaa-local-fallback",
+   "type": "single",
+   "obj": "2.8",
+   "difficulty": 2,
+   "q": "VTYログインにaaa authentication login default group radius localを使っています。RADIUSサーバーは稼働していますが、ユーザーを拒否しました。どうなりますか?",
+   "options": [
+    "ログインは失敗する。ローカルデータベースは、サーバーが応答しない場合にのみ使われる",
+    "ルーターは次にローカルユーザーデータベースを試す",
+    "ユーザーは特権レベル1のアクセスを得る",
+    "ルーターはRADIUSを無限に再試行する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "次の方式が順に試されるのは、エラー(無応答)の場合だけです。明示的な拒否は最終結果になります。",
+   "en": {
+    "q": "VTY logins use aaa authentication login default group radius local. The RADIUS server is up but rejects the user. What happens?",
+    "options": [
+     "The login fails; the local database is used only if the server does not answer",
+     "The router tries the local user database next",
+     "The user gets privilege 1 access",
+     "The router retries RADIUS forever"
+    ],
+    "explanation": "Methods are tried in order only on an error (no response). An explicit reject is final."
+   }
+  },
+  {
+   "id": "mit-up-aaa-new-model",
+   "type": "single",
+   "obj": "2.8",
+   "difficulty": 2,
+   "q": "IOSでAAAの方式リストを定義する前に、最初に必要なコマンドはどれですか?",
+   "options": [
+    "aaa new-model",
+    "aaa authentication enable",
+    "tacacs server",
+    "login local"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "aaa new-modelは、機器をラインパスワード方式からAAAに切り替えます。デフォルトの方式リストがすべてのラインに直ちに適用されるため、先にローカルユーザーを追加しておきます。",
+   "en": {
+    "q": "Which command must come first before you can define AAA method lists on IOS?",
+    "options": [
+     "aaa new-model",
+     "aaa authentication enable",
+     "tacacs server",
+     "login local"
+    ],
+    "explanation": "aaa new-model switches the device from line passwords to AAA; it also immediately applies the default method list to all lines, so add a local user first."
+   }
+  },
+  {
+   "id": "mit-up-ap-flexconnect",
+   "type": "single",
+   "obj": "2.6",
+   "difficulty": 2,
+   "q": "拠点のAPは、中央のWLCへのWANリンクが障害になっても、ローカルでクライアントへのサービスを継続する必要があります。適切なAPモードはどれですか?",
+   "options": [
+    "Monitor",
+    "FlexConnect",
+    "Local",
+    "Sniffer"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "FlexConnectのAPはトラフィックをローカルでスイッチングでき、コントローラーに到達できなくても動作を続けます。LocalモードはすべてのトラフィックをWLCへトンネルします。",
+   "en": {
+    "q": "Branch APs must keep serving clients locally even if the WAN link to the central WLC fails. Which AP mode fits?",
+    "options": [
+     "Monitor",
+     "FlexConnect",
+     "Local",
+     "Sniffer"
+    ],
+    "explanation": "FlexConnect APs can switch traffic locally and keep working when the controller is unreachable. Local mode tunnels everything to the WLC."
+   }
+  },
+  {
+   "id": "mit-up-ap-option43",
+   "type": "single",
+   "obj": "2.7",
+   "difficulty": 2,
+   "q": "Lightweight APがWLCとは別のサブネットにあり、WLCを見つけられません。DHCPサーバーから何を配布すればよいですか?",
+   "options": [
+    "スイッチポート情報を含むOption 82",
+    "コールマネージャーを示すOption 150",
+    "コントローラーの管理アドレスを含むOption 43",
+    "TFTPサーバーを示すOption 66"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "DHCPのOption 43は、WLCのアドレスをAPに伝えます。CISCO-CAPWAP-CONTROLLERのDNSエントリを使う方法も一般的です。",
+   "en": {
+    "q": "Lightweight APs are in a different subnet from the WLC and cannot find it. What can the DHCP server give them?",
+    "options": [
+     "Option 82 with the switch port",
+     "Option 150 with a call manager",
+     "Option 43 with the controller’s management address",
+     "Option 66 with a TFTP server"
+    ],
+    "explanation": "DHCP option 43 carries WLC addresses to APs. A DNS entry for CISCO-CAPWAP-CONTROLLER is the other common method."
+   }
+  },
+  {
+   "id": "mit-up-ap-switchport",
+   "type": "single",
+   "obj": "2.7",
+   "difficulty": 2,
+   "q": "ローカルモードのLightweight APを接続するスイッチポートは、通常どのように設定すべきですか?",
+   "options": [
+    "すべてのWLANのVLANを通すトランクポート",
+    "ルーテッドポート",
+    "EtherChannelのメンバー",
+    "AP管理用VLANのアクセスポート"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ローカルモードでは、クライアントのトラフィックはすべてCAPWAPトンネルでWLCへ送られるため、APに必要なVLANは1つだけです。複数のVLANをブリッジする自律型APやFlexConnect APにはトランクが必要です。",
+   "en": {
+    "q": "How should the switch port for a lightweight AP in local mode normally be configured?",
+    "options": [
+     "As a trunk carrying every WLAN’s VLAN",
+     "As a routed port",
+     "As an EtherChannel member",
+     "As an access port in the AP management VLAN"
+    ],
+    "explanation": "In local mode all client traffic goes through the CAPWAP tunnel to the WLC, so the AP only needs one VLAN. Autonomous and FlexConnect APs bridging several VLANs need trunks."
+   }
+  },
+  {
+   "id": "mit-up-bpdu-guard",
+   "type": "single",
+   "obj": "2.5.d",
+   "difficulty": 2,
+   "q": "BPDUガードが有効なポートに、誰かがスイッチを接続しました。どうなりますか?",
+   "options": [
+    "ポートはroot-inconsistent状態になる",
+    "ポートはBPDUを受信した時点でerr-disabledになる",
+    "ポートはBPDUを無視して転送を続ける",
+    "新しいスイッチがそのポートに限りルートになる"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "BPDUガードはPortFastを使うエッジポートを保護します。root-inconsistentはルートガードの動作です。",
+   "en": {
+    "q": "Someone plugs a switch into a port with BPDU guard enabled. What happens?",
+    "options": [
+     "The port moves to the root-inconsistent state",
+     "The port is err-disabled as soon as it receives a BPDU",
+     "The port keeps forwarding but ignores BPDUs",
+     "The new switch becomes root for that port only"
+    ],
+    "explanation": "BPDU guard protects PortFast edge ports. Root-inconsistent is what root guard does."
+   }
+  },
+  {
+   "id": "mit-up-capwap",
+   "type": "single",
+   "obj": "2.7",
+   "difficulty": 2,
+   "q": "Lightweight APがワイヤレスLANコントローラーと通信するために使うプロトコルはどれですか?",
+   "options": [
+    "CAPWAP(制御とデータで別々のトンネルを使う)",
+    "LWAPP over TCP",
+    "制御チャネルのないGRE",
+    "IPsecトンネルモード"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "CAPWAPは、制御にUDP 5246(常にDTLSで暗号化)、クライアントデータにUDP 5247を使います。",
+   "en": {
+    "q": "Which protocol do lightweight APs use to talk to their wireless LAN controller?",
+    "options": [
+     "CAPWAP, with separate control and data tunnels",
+     "LWAPP over TCP",
+     "GRE with no control channel",
+     "IPsec tunnel mode"
+    ],
+    "explanation": "CAPWAP uses UDP 5246 for control (always DTLS-encrypted) and UDP 5247 for client data."
+   }
+  },
+  {
+   "id": "mit-up-cdp-detail",
+   "type": "single",
+   "obj": "2.3",
+   "difficulty": 2,
+   "q": "CDPネイバーの管理IPアドレスとソフトウェアバージョンを表示するコマンドはどれですか?",
+   "options": [
+    "show lldp",
+    "show cdp neighbors detail",
+    "show cdp neighbors",
+    "show cdp interface"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "要約表にはデバイスID、ポート、プラットフォーム、機能(capability)が表示されます。detailを付けると、アドレスとIOSのバージョンも表示されます。",
+   "en": {
+    "q": "Which command shows a CDP neighbor’s management IP address and software version?",
+    "options": [
+     "show lldp",
+     "show cdp neighbors detail",
+     "show cdp neighbors",
+     "show cdp interface"
+    ],
+    "explanation": "The summary table lists device ID, ports, platform and capabilities. The detail view adds addresses and the IOS version."
+   }
+  },
+  {
+   "id": "mit-up-cdp-timers",
+   "type": "single",
+   "obj": "2.3",
+   "difficulty": 2,
+   "q": "CDPのアドバタイズ間隔とホールドタイムのデフォルト値はどれですか?",
+   "options": [
+    "60秒と180秒",
+    "30秒と120秒",
+    "10秒と40秒",
+    "2秒と6秒"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "CDPは60秒ごとに送信し、180秒間受信がないネイバーを削除します。show cdpで両方のタイマーを確認できます。LLDPのデフォルトは30秒と120秒です。",
+   "en": {
+    "q": "What are the default CDP advertisement interval and holdtime?",
+    "options": [
+     "60 seconds and 180 seconds",
+     "30 seconds and 120 seconds",
+     "10 seconds and 40 seconds",
+     "2 seconds and 6 seconds"
+    ],
+    "explanation": "CDP sends every 60 s and forgets a neighbor after 180 s of silence. show cdp displays both timers. LLDP defaults to 30 s and 120 s."
+   }
+  },
+  {
+   "id": "mit-up-cdp-vs-lldp",
+   "type": "single",
+   "obj": "2.3",
+   "difficulty": 2,
+   "q": "Cisco製と他ベンダー製の機器が混在するネットワークで、ネイバーを検出する必要があります。どのプロトコルを使うべきですか?",
+   "options": [
+    "STP",
+    "VTP",
+    "IEEE 802.1AB標準のLLDP",
+    "すべてのベンダーが対応しているCDP"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CDPはCisco独自です。LLDPはオープン標準で、Cisco IOSではデフォルトで無効のため、lldp runで有効にします。",
+   "en": {
+    "q": "You need to discover neighbors in a network that mixes Cisco and other vendors. Which protocol should you use?",
+    "options": [
+     "STP",
+     "VTP",
+     "LLDP, the IEEE 802.1AB standard",
+     "CDP, because every vendor supports it"
+    ],
+    "explanation": "CDP is Cisco proprietary. LLDP is the open standard; on Cisco IOS it is off by default and enabled with lldp run."
+   }
+  },
+  {
+   "id": "mit-up-dot1q-tag",
+   "type": "single",
+   "obj": "2.2.b",
+   "difficulty": 2,
+   "q": "802.1Qトランクはフレームに何を追加しますか。また、VLAN IDフィールドの大きさはどれですか?",
+   "options": [
+    "16ビットのVLAN IDを持つ4バイトのタグ",
+    "8ビットのVLAN IDを持つ2バイトのタグ",
+    "12ビットのVLAN IDを持つ4バイトのタグ",
+    "10ビットのVLAN IDを持つ26バイトのヘッダー"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "802.1Qタグは4バイトです。TPID 0x8100の後に、PCP 3ビット、DEI 1ビット、VID 12ビット(0~4095、0と4095は予約)が続きます。26バイトのヘッダーはISLです。",
+   "en": {
+    "q": "What does an 802.1Q trunk add to a frame, and how large is the VLAN ID field?",
+    "options": [
+     "A 4-byte tag with a 16-bit VLAN ID",
+     "A 2-byte tag with an 8-bit VLAN ID",
+     "A 4-byte tag with a 12-bit VLAN ID",
+     "A 26-byte header with a 10-bit VLAN ID"
+    ],
+    "explanation": "The 802.1Q tag is 4 bytes: TPID 0x8100, then 3 PCP bits, 1 DEI bit and a 12-bit VID (0 to 4095, with 0 and 4095 reserved). The 26-byte header is ISL."
+   }
+  },
+  {
+   "id": "mit-up-dtp-auto-auto",
+   "type": "single",
+   "obj": "2.2.a",
+   "difficulty": 2,
+   "q": "リンクの両端がswitchport mode dynamic autoに設定されています。このリンクはどうなりますか?",
+   "options": [
+    "アクセスリンクになる",
+    "トランクになる",
+    "err-disabledになる",
+    "ネイティブVLANだけを通すトランクになる"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "dynamic autoはDTPに応答するだけで自分からネゴシエーションを始めないため、auto同士はアクセスのままです。代わりにトランクを固定設定し、switchport nonegotiateを使います。",
+   "en": {
+    "q": "Both ends of a link are set to switchport mode dynamic auto. What does the link become?",
+    "options": [
+     "An access link",
+     "A trunk",
+     "Err-disabled",
+     "A trunk carrying only the native VLAN"
+    ],
+    "explanation": "Dynamic auto only answers DTP, it never starts negotiation, so two auto ports stay access. Hard-code trunks and use switchport nonegotiate instead."
+   }
+  },
+  {
+   "id": "mit-up-etherchannel-loadbalance",
+   "type": "single",
+   "obj": "2.4",
+   "difficulty": 2,
+   "q": "2台のホスト間の1つの大きなファイル転送が、4本のリンクからなるEtherChannelを通ります。バンドルのどれだけを使いますか?",
+   "options": [
+    "メンバーリンク1本だけ。ロードバランシングはフローごとにハッシュで1本に割り当てるため",
+    "4本すべて。パケットをラウンドロビンで送る",
+    "2本。方向ごとに1本ずつ",
+    "最も速いリンクだけ。STPが選択する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "EtherChannelはアドレスやポートのハッシュからフローごとにリンクを選ぶため、フレームの順序が保たれます。多数のフローは分散しますが、1つのフローは分散しません。",
+   "en": {
+    "q": "A single large file transfer between two hosts crosses a four-link EtherChannel. How much of the bundle does it use?",
+    "options": [
+     "One member link, because load balancing hashes each flow to one link",
+     "All four links, sending packets round-robin",
+     "Two links, one in each direction",
+     "The fastest link only, chosen by STP"
+    ],
+    "explanation": "EtherChannel picks a link per flow from a hash of addresses or ports, which keeps frames in order. Many flows spread out; one flow does not."
+   }
+  },
+  {
+   "id": "mit-up-etherchannel-mismatch",
+   "type": "single",
+   "obj": "2.4",
+   "difficulty": 2,
+   "q": "show etherchannel summaryで、channel-group内の1つのポートがsuspended (s)と表示されています。通常の原因は何ですか?",
+   "options": [
+    "速度、デュプレックス、VLAN設定などが他のメンバーと異なる",
+    "port-channelインターフェイスがshutdownされている",
+    "LACPが待機させているバックアップリンクである",
+    "スパニングツリーがport-channelをブロックした"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "すべてのメンバーは、速度、デュプレックス、モード(アクセスまたはトランク)、アクセスVLANまたは許可VLAN、ネイティブVLANが一致している必要があります。一致しないポートはsuspendedになります。",
+   "en": {
+    "q": "One port in a channel-group shows as suspended (s) in show etherchannel summary. What is the usual cause?",
+    "options": [
+     "Its settings, such as speed, duplex or VLAN configuration, differ from the other members",
+     "The port-channel interface was shut down",
+     "It is the backup link, which LACP keeps idle",
+     "Spanning tree blocked the port-channel"
+    ],
+    "explanation": "All members must match speed, duplex, mode (access or trunk), access VLAN or allowed VLANs and native VLAN, or the odd one out is suspended."
+   }
+  },
+  {
+   "id": "mit-up-lacp-modes",
+   "type": "single",
+   "obj": "2.4",
+   "difficulty": 2,
+   "q": "LACPのEtherChannelが形成されるchannel-groupモードの組み合わせはどれですか?",
+   "options": [
+    "passiveとpassive",
+    "desirableとauto",
+    "onとactive",
+    "activeとpassive"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "LACPは少なくとも片側がactiveである必要があります。passive同士はネゴシエーションを開始しません。desirableとautoはPAgPで、「on」はネゴシエーションを行いません。",
+   "en": {
+    "q": "Which pair of channel-group modes forms an LACP EtherChannel?",
+    "options": [
+     "passive and passive",
+     "desirable and auto",
+     "on and active",
+     "active and passive"
+    ],
+    "explanation": "LACP needs at least one active side. Passive and passive never start negotiation; desirable and auto are PAgP; \"on\" does not negotiate at all."
+   }
+  },
+  {
+   "id": "mit-up-lldp-default",
+   "type": "single",
+   "obj": "2.3",
+   "difficulty": 2,
+   "q": "ほとんどのCisco IOSスイッチで、CDPとLLDPのデフォルト状態はどれですか?",
+   "options": [
+    "両方とも無効",
+    "LLDPが有効でCDPは無効",
+    "CDPが有効でLLDPは無効",
+    "両方とも有効"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CDPはデフォルトでグローバルに有効です。LLDPはlldp runが必要です(インターフェイス単位ではlldp transmitとlldp receiveで調整できます)。",
+   "en": {
+    "q": "What is the default state of CDP and LLDP on most Cisco IOS switches?",
+    "options": [
+     "Both are disabled",
+     "LLDP is enabled and CDP is disabled",
+     "CDP is enabled and LLDP is disabled",
+     "Both are enabled"
+    ],
+    "explanation": "CDP runs globally by default. LLDP needs lldp run (and can be tuned per interface with lldp transmit and lldp receive)."
+   }
+  },
+  {
+   "id": "mit-up-loop-guard",
+   "type": "single",
+   "obj": "2.5.d",
+   "difficulty": 2,
+   "q": "光ファイバーリンクが単方向になり、ルートポートまたは代替ポートがBPDUを受信しなくなりました。そのポートがフォワーディングに移行するのを防ぐ機能はどれですか?",
+   "options": [
+    "BPDUフィルター",
+    "PortFast",
+    "ループガード",
+    "ルートガード"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "ループガードは、そのポートが指定ポートになってループを作らないように、loop-inconsistent(ブロッキング)状態にします。",
+   "en": {
+    "q": "A fiber link becomes unidirectional and a root or alternate port stops receiving BPDUs. Which feature stops that port from moving to forwarding?",
+    "options": [
+     "BPDU filter",
+     "PortFast",
+     "Loop guard",
+     "Root guard"
+    ],
+    "explanation": "Loop guard puts the port in loop-inconsistent (blocking) instead of letting it become designated and create a loop."
+   }
+  },
+  {
+   "id": "mit-up-native-vlan-mismatch",
+   "type": "single",
+   "obj": "2.2.c",
+   "difficulty": 2,
+   "q": "スイッチに「%CDP-4-NATIVE_VLAN_MISMATCH」というログが出ています。何が問題ですか?",
+   "options": [
+    "トランクの両端で異なるネイティブVLANを使っている",
+    "リンクの片側が、誤ったVLANのアクセスポートになっている",
+    "ネイバーでCDPが無効になっている",
+    "トランクの許可VLANが不足している"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "CDPはネイティブVLANを通知し、ネイバーと異なると警告します。放置すると、タグなしトラフィックが2つのVLAN間で漏れます。",
+   "en": {
+    "q": "A switch logs \"%CDP-4-NATIVE_VLAN_MISMATCH\". What is wrong?",
+    "options": [
+     "The two ends of a trunk use different native VLANs",
+     "One end of the link is an access port in the wrong VLAN",
+     "CDP is disabled on the neighbor",
+     "The trunk is missing an allowed VLAN"
+    ],
+    "explanation": "CDP advertises the native VLAN and complains when the neighbor differs. Untagged traffic would otherwise leak between the two VLANs."
+   }
+  },
+  {
+   "id": "mit-up-native-vlan-untagged",
+   "type": "single",
+   "obj": "2.2.c",
+   "difficulty": 2,
+   "q": "802.1Qトランクは、ネイティブVLANに属するフレームをどのように送信しますか?",
+   "options": [
+    "VLAN 0のタグを付ける",
+    "VLAN 1のタグを付ける",
+    "ISLでカプセル化する",
+    "タグを付けない"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ネイティブVLANのトラフィックはタグなしでトランクを通り、受信したタグなしフレームはネイティブVLANに割り当てられます。両端の設定を一致させる必要があります。",
+   "en": {
+    "q": "How does an 802.1Q trunk send frames that belong to its native VLAN?",
+    "options": [
+     "Tagged with VLAN 0",
+     "Tagged with VLAN 1",
+     "Encapsulated in ISL",
+     "Untagged"
+    ],
+    "explanation": "Native VLAN traffic crosses the trunk without a tag, and untagged frames received are placed in the native VLAN. Both ends must agree on it."
+   }
+  },
+  {
+   "id": "mit-up-portfast",
+   "type": "single",
+   "obj": "2.5.c",
+   "difficulty": 2,
+   "q": "アクセスポートのPortFastは何をしますか?",
+   "options": [
+    "ポートをEtherChannelに束ねる",
+    "ポートがアップするとすぐにフォワーディングへ移行させる",
+    "VLAN全体のSTPを無効にする",
+    "ポート速度を最大にする"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "PortFastはリスニングとラーニングの待ち時間を省略し、ホストがすぐに通信できるようにします。エンドデバイス1台だけを接続するポートで使います。",
+   "en": {
+    "q": "What does PortFast do on an access port?",
+    "options": [
+     "Bundles the port into an EtherChannel",
+     "Moves the port straight to forwarding when it comes up",
+     "Disables STP on the whole VLAN",
+     "Raises the port speed to the maximum"
+    ],
+    "explanation": "PortFast skips the listening and learning delay so hosts get connectivity quickly. Use it only where a single end device connects."
+   }
+  },
+  {
+   "id": "mit-up-roas-subinterface",
+   "type": "single",
+   "obj": "2.1.c",
+   "difficulty": 2,
+   "q": "ルーターオンアスティック構成で、サブインターフェイスG0/0.10をVLAN 10に関連付けるコマンドはどれですか?",
+   "options": [
+    "switchport access vlan 10",
+    "vlan 10",
+    "ip vlan 10",
+    "encapsulation dot1q 10"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "各サブインターフェイスは、IPアドレスを受け付ける前に、VLAN IDを指定したencapsulation dot1qが必要です。ネイティブVLANには「native」を追加します。",
+   "en": {
+    "q": "On a router-on-a-stick, which command ties subinterface G0/0.10 to VLAN 10?",
+    "options": [
+     "switchport access vlan 10",
+     "vlan 10",
+     "ip vlan 10",
+     "encapsulation dot1q 10"
+    ],
+    "explanation": "Each subinterface needs encapsulation dot1q with its VLAN ID before it accepts an IP address. Add \"native\" for the native VLAN."
+   }
+  },
+  {
+   "id": "mit-up-root-guard",
+   "type": "single",
+   "obj": "2.5.d",
+   "difficulty": 2,
+   "q": "ルートガードは何を防ぎますか?",
+   "options": [
+    "そのポート側のスイッチがルートブリッジになること",
+    "単方向リンクによって代替ポートが指定ポートになること",
+    "ホストが大量のブロードキャストを送ること",
+    "PortFastポートにBPDUが届くこと"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ルートガードのポートに優位なBPDUが届くと、BPDUが止まるまでroot-inconsistentになります。単方向リンクに対処するのはループガードです。",
+   "en": {
+    "q": "What does root guard protect against?",
+    "options": [
+     "A switch on that port becoming the root bridge",
+     "A unidirectional link turning an alternate port into a designated port",
+     "Hosts sending too many broadcasts",
+     "BPDUs arriving on a PortFast port"
+    ],
+    "explanation": "If a superior BPDU arrives on a root-guard port, the port goes root-inconsistent until the BPDUs stop. Loop guard handles unidirectional links."
+   }
+  },
+  {
+   "id": "mit-up-rstp-alternate",
+   "type": "single",
+   "obj": "2.5.a",
+   "difficulty": 2,
+   "q": "Rapid PVST+の代替(alternate)ポートとは何ですか?",
+   "options": [
+    "エンドホストに接続されたポート",
+    "ロードバランスする2つ目のルートポート",
+    "ルートへの予備経路を持つdiscarding状態のポートで、ルートポートの代わりになる準備ができている",
+    "他にスイッチがないセグメントへ転送しているポート"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "代替ポートは他のスイッチから優位なBPDUを受信しており、ルートポートが故障するとすぐに引き継ぎます。バックアップポートは、共有セグメントで指定ポートの予備になります。",
+   "en": {
+    "q": "In Rapid PVST+, what is an alternate port?",
+    "options": [
+     "A port connected to an end host",
+     "A second root port that load-balances",
+     "A discarding port with a backup path to the root, ready to replace the root port",
+     "A port that is forwarding toward a segment with no other switch"
+    ],
+    "explanation": "Alternate ports receive superior BPDUs from another switch and take over immediately if the root port fails. Backup ports back up a designated port on a shared segment."
+   }
+  },
+  {
+   "id": "mit-up-rstp-states",
+   "type": "single",
+   "obj": "2.5.b",
+   "difficulty": 2,
+   "q": "Rapid PVST+で使われるポート状態はどれですか?",
+   "options": [
+    "disabled、listening、forwarding",
+    "discarding、listening、forwarding",
+    "discarding、learning、forwarding",
+    "blocking、listening、learning、forwarding"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "RSTPはdisabled、blocking、listeningをdiscardingに統合しています。従来の802.1Dには、blocking、listening、learning、forwardingがあります。",
+   "en": {
+    "q": "Which port states does Rapid PVST+ use?",
+    "options": [
+     "Disabled, listening and forwarding",
+     "Discarding, listening and forwarding",
+     "Discarding, learning and forwarding",
+     "Blocking, listening, learning and forwarding"
+    ],
+    "explanation": "RSTP merges disabled, blocking and listening into discarding. Classic 802.1D has blocking, listening, learning and forwarding."
+   }
+  },
+  {
+   "id": "mit-up-stp-cost-100",
+   "type": "single",
+   "obj": "2.5.b",
+   "difficulty": 2,
+   "q": "デフォルトのショート方式のパスコストで、100 MbpsリンクのSTPコストはいくつですか?",
+   "options": [
+    "2",
+    "19",
+    "4",
+    "100"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "ショート方式のコストは、10 Mbps = 100、100 Mbps = 19、1 Gbps = 4、10 Gbps = 2です。",
+   "en": {
+    "q": "Using the default short path-cost method, what is the STP cost of a 100 Mbps link?",
+    "options": [
+     "2",
+     "19",
+     "4",
+     "100"
+    ],
+    "explanation": "Short costs: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2."
+   }
+  },
+  {
+   "id": "mit-up-stp-priority-sysid",
+   "type": "single",
+   "obj": "2.5.a",
+   "difficulty": 2,
+   "q": "スイッチのブリッジプライオリティはデフォルトです。VLAN 10についてshow spanning-treeが表示するプライオリティはいくつですか?",
+   "options": [
+    "32769",
+    "32778",
+    "32768",
+    "4096"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "PVST+は、設定されたプライオリティにVLAN ID(拡張システムID)を加えます。32768 + 10 = 32778です。",
+   "en": {
+    "q": "A switch has the default bridge priority. What priority does show spanning-tree report for VLAN 10?",
+    "options": [
+     "32769",
+     "32778",
+     "32768",
+     "4096"
+    ],
+    "explanation": "PVST+ adds the VLAN ID (the extended system ID) to the configured priority: 32768 + 10 = 32778."
+   }
+  },
+  {
+   "id": "mit-up-stp-root-election",
+   "type": "single",
+   "obj": "2.5.a",
+   "difficulty": 2,
+   "q": "スパニングツリーのルートブリッジは、どのように選出されますか?",
+   "options": [
+    "ブリッジIDが最も小さいもの。まずプライオリティ、次にMACアドレスが小さいもの",
+    "ブリッジIDが最も大きいもの",
+    "総パスコストが最も小さいもの",
+    "ポート数が最も多いスイッチ"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "すべてのスイッチは最初に自分がルートだと主張します。プライオリティが最小のものが選ばれ、同じ場合はMACアドレスが小さいものになります。意図どおりになるようプライオリティを設定します。",
+   "en": {
+    "q": "How is the spanning tree root bridge elected?",
+    "options": [
+     "Lowest bridge ID: priority first, then the lowest MAC address",
+     "Highest bridge ID",
+     "Lowest total path cost",
+     "The switch with the most ports"
+    ],
+    "explanation": "Every switch first claims to be root; the lowest priority wins, and the lowest MAC breaks a tie. Set the priority so the choice is deliberate."
+   }
+  },
+  {
+   "id": "mit-up-stp-root-primary",
+   "type": "single",
+   "obj": "2.5.a",
+   "difficulty": 2,
+   "q": "spanning-tree vlan 10 root primaryは何をしますか?",
+   "options": [
+    "ルートに接続しているポートをルートポートにする",
+    "VLAN 10のSTPを無効にする",
+    "現在のルートを固定し、他のスイッチが引き継げないようにする",
+    "このスイッチのVLAN 10のプライオリティを、ルートになれる低い値に設定する"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "このマクロはプライオリティを24576に設定し、他のスイッチがすでにそれより低い場合はさらに低くします。後から低いプライオリティが引き継ぐことは防げません。それを防ぐのはルートガードです。",
+   "en": {
+    "q": "What does spanning-tree vlan 10 root primary do?",
+    "options": [
+     "Makes the port connected to the root a root port",
+     "Disables STP on VLAN 10",
+     "Locks the current root so no other switch can take over",
+     "Sets this switch’s VLAN 10 priority low enough to become root"
+    ],
+    "explanation": "The macro sets priority 24576, or lower if another switch already beats that. It does not stop a lower priority from taking over later; root guard does that."
+   }
+  },
+  {
+   "id": "mit-up-svi-ip-routing",
+   "type": "single",
+   "obj": "2.1.c",
+   "difficulty": 2,
+   "q": "マルチレイヤスイッチにVLAN 10と20のSVIがあり、どちらもアップしていますが、2つのVLANのホスト同士が通信できません。何が不足していますか?",
+   "options": [
+    "SVI間のトランク",
+    "各SVIのencapsulation dot1q",
+    "spanning-tree portfast",
+    "ip routing"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "SVIは各VLANにゲートウェイアドレスを与えますが、レイヤ3スイッチがVLAN間をルーティングするのは、ip routingをグローバルに有効にしてからです。",
+   "en": {
+    "q": "A multilayer switch has SVIs for VLANs 10 and 20, both up, but hosts in the two VLANs cannot reach each other. What is missing?",
+    "options": [
+     "A trunk between the SVIs",
+     "encapsulation dot1q on each SVI",
+     "spanning-tree portfast",
+     "ip routing"
+    ],
+    "explanation": "SVIs give each VLAN a gateway address, but a Layer 3 switch only routes between them once ip routing is enabled globally."
+   }
+  },
+  {
+   "id": "mit-up-switch-default-gateway",
+   "type": "single",
+   "obj": "2.1.c",
+   "difficulty": 2,
+   "q": "レイヤ2スイッチに管理用SVIがあり、同じサブネットからのpingには応答しますが、他のサブネットからのpingには応答しません。何を追加すべきですか?",
+   "options": [
+    "spanning-tree vlan 1 root primary",
+    "サブネットのルーターを指すip default-gateway",
+    "ip routing",
+    "PCへのスタティックルート"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "レイヤ2スイッチはルーティングしないため、自身のサブネット外へ応答を返すにはip default-gatewayが必要です。",
+   "en": {
+    "q": "A Layer 2 switch has a management SVI and answers pings from its own subnet but not from other subnets. What should you add?",
+    "options": [
+     "spanning-tree vlan 1 root primary",
+     "ip default-gateway pointing at the subnet’s router",
+     "ip routing",
+     "A static route on the PCs"
+    ],
+    "explanation": "A Layer 2 switch does not route, so it needs ip default-gateway to send replies off its own subnet."
+   }
+  },
+  {
+   "id": "mit-up-tacacs-vs-radius",
+   "type": "single",
+   "obj": "2.8",
+   "difficulty": 2,
+   "q": "TACACS+とRADIUSの比較として正しいものはどれですか?",
+   "options": [
+    "両方ともCisco独自である",
+    "TACACS+は認証と認可を統合し、RADIUSは分離する",
+    "TACACS+はTCP 49を使いペイロード全体を暗号化し、RADIUSはUDPを使いパスワードだけを暗号化する",
+    "RADIUSはTCP 49を使いすべてを暗号化し、TACACS+はUDPを使う"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "TACACS+(Cisco)は認証・認可・アカウンティングを分離し、機器の管理に向いています。RADIUS(オープン標準、UDP 1812/1813)は認証と認可を統合し、ネットワークアクセスに向いています。",
+   "en": {
+    "q": "Which statement compares TACACS+ and RADIUS correctly?",
+    "options": [
+     "Both are Cisco proprietary",
+     "TACACS+ combines authentication and authorization; RADIUS separates them",
+     "TACACS+ uses TCP 49 and encrypts the whole payload; RADIUS uses UDP and encrypts only the password",
+     "RADIUS uses TCP 49 and encrypts everything; TACACS+ uses UDP"
+    ],
+    "explanation": "TACACS+ (Cisco) separates authentication, authorization and accounting and suits device administration. RADIUS (open standard, UDP 1812/1813) combines authentication and authorization and suits network access."
+   }
+  },
+  {
+   "id": "mit-up-trunk-allowed",
+   "type": "single",
+   "obj": "2.2.a",
+   "difficulty": 2,
+   "q": "トランクで通すVLANを10と20だけに制限するインターフェイスコマンドはどれですか?",
+   "options": [
+    "switchport trunk native vlan 10,20",
+    "switchport access vlan 10,20",
+    "vlan 10,20 trunk",
+    "switchport trunk allowed vlan 10,20"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "許可リストは、トランクを通過するVLANを絞り込みます。リストを置き換えずに追加するには「allowed vlan add」を使います。",
+   "en": {
+    "q": "Which interface command limits a trunk to carrying only VLANs 10 and 20?",
+    "options": [
+     "switchport trunk native vlan 10,20",
+     "switchport access vlan 10,20",
+     "vlan 10,20 trunk",
+     "switchport trunk allowed vlan 10,20"
+    ],
+    "explanation": "The allowed list filters which VLANs cross the trunk. Use \"allowed vlan add\" to append rather than replace the list."
+   }
+  },
+  {
+   "id": "mit-up-vlan-default",
+   "type": "single",
+   "obj": "2.1.b",
+   "difficulty": 2,
+   "q": "工場出荷状態のCiscoスイッチでは、すべてのアクセスポートはどのVLANに属していますか?",
+   "options": [
+    "割り当てるまでどのVLANにも属さない",
+    "VLAN 1",
+    "VLAN 0",
+    "VLAN 99"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "すべてのポートは最初VLAN 1に属し、VLAN 1は削除できません。ユーザーポートとネイティブVLANはVLAN 1から移すのがベストプラクティスです。",
+   "en": {
+    "q": "Out of the box, which VLAN are all the access ports on a Cisco switch in?",
+    "options": [
+     "No VLAN until one is assigned",
+     "VLAN 1",
+     "VLAN 0",
+     "VLAN 99"
+    ],
+    "explanation": "Every port starts in VLAN 1, which also cannot be deleted. Best practice moves user ports and the native VLAN off it."
+   }
+  },
+  {
+   "id": "mit-up-voice-vlan",
+   "type": "single",
+   "obj": "2.1.a",
+   "difficulty": 2,
+   "q": "PCを接続したIPフォンを、switchport access vlan 10とswitchport voice vlan 20を設定したアクセスポートに接続しています。トラフィックはどのように届きますか?",
+   "options": [
+    "PCのトラフィックはVLAN 10でタグなし、電話のトラフィックはVLAN 20のタグ付き",
+    "両方ともVLAN 10でタグなし",
+    "ポートがトランクになるため、両方ともタグ付き",
+    "電話のトラフィックはVLAN 20でタグなし、PCのトラフィックはVLAN 10のタグ付き"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "IPフォンは小さなスイッチを内蔵しています。自身の音声フレームには音声VLANのタグを付け、PCのフレームはタグなしのまま通します。",
+   "en": {
+    "q": "An IP phone with a PC plugged into it connects to an access port configured with switchport access vlan 10 and switchport voice vlan 20. How does the traffic arrive?",
+    "options": [
+     "PC traffic untagged in VLAN 10, phone traffic tagged with VLAN 20",
+     "Both untagged in VLAN 10",
+     "Both tagged, because the port becomes a trunk",
+     "Phone traffic untagged in VLAN 20, PC traffic tagged with VLAN 10"
+    ],
+    "explanation": "The phone has a small internal switch. It tags its own voice frames with the voice VLAN and passes the PC’s frames untagged."
+   }
+  },
+  {
+   "id": "mit-up-vtp-transparent",
+   "type": "single",
+   "obj": "2.2.a",
+   "difficulty": 2,
+   "q": "VTPトランスペアレントモードのスイッチは、VTPアドバタイズメントをどう扱いますか?",
+   "options": [
+    "適用して転送する",
+    "破棄する",
+    "適用するが転送しない",
+    "トランクへ転送するが、自身のVLANデータベースには適用しない"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "トランスペアレントモードのスイッチは独自のVLANを保持し、リビジョン番号は0です。そのため、多くのネットワークは全スイッチをトランスペアレントモードかVTP offで運用します。",
+   "en": {
+    "q": "What does a switch in VTP transparent mode do with VTP advertisements?",
+    "options": [
+     "Applies them and forwards them",
+     "Drops them",
+     "Applies them but does not forward them",
+     "Forwards them on trunks but does not apply them to its own VLAN database"
+    ],
+    "explanation": "Transparent switches keep their own VLANs and revision number 0, which is why many networks run every switch in transparent mode or VTP off."
+   }
+  },
+  {
+   "id": "mit-up-wifi-24-channels",
+   "type": "single",
+   "obj": "2.6",
+   "difficulty": 2,
+   "q": "隣り合うAPが互いに重ならないようにするには、2.4 GHz帯のどのチャネルを使うべきですか?",
+   "options": [
+    "36、40、44",
+    "1、6、11",
+    "1、2、3",
+    "1、5、9"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "2.4 GHz帯のチャネルは5 MHz間隔ですが幅は約20 MHzあるため、多くの地域で互いに重ならないのは1、6、11だけです。36、40、44は5 GHz帯のチャネルです。",
+   "en": {
+    "q": "Which 2.4 GHz channels should neighbouring APs use so that none of them overlap?",
+    "options": [
+     "36, 40 and 44",
+     "1, 6 and 11",
+     "1, 2 and 3",
+     "1, 5 and 9"
+    ],
+    "explanation": "2.4 GHz channels are 5 MHz apart but about 20 MHz wide, so only 1, 6 and 11 avoid each other in most regions. 36, 40 and 44 are 5 GHz channels."
+   }
+  },
+  {
+   "id": "mit-up-wifi-5ghz",
+   "type": "single",
+   "obj": "2.6",
+   "difficulty": 2,
+   "q": "2.4 GHz帯と比べて、5 GHz帯について正しいものはどれですか?",
+   "options": [
+    "802.11acや802.11axに対応していない",
+    "電子レンジの干渉をより強く受ける",
+    "重ならないチャネルが多いが、壁を通した到達距離は短い",
+    "到達距離は長いが、チャネルが少ない"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "周波数が高いほど障害物に吸収されやすく到達距離は短くなりますが、5 GHz帯には20 MHzチャネルが多くあります。電子レンジが干渉するのは2.4 GHz帯です。",
+   "en": {
+    "q": "Compared with 2.4 GHz, what is true of the 5 GHz band?",
+    "options": [
+     "It does not support 802.11ac or 802.11ax",
+     "It suffers more from microwave oven interference",
+     "More non-overlapping channels but shorter range through walls",
+     "Longer range but fewer channels"
+    ],
+    "explanation": "Higher frequencies are absorbed more by obstacles, so range drops, but 5 GHz offers many more 20 MHz channels. Microwave ovens interfere with 2.4 GHz."
+   }
+  },
+  {
+   "id": "mit-up-ad-values",
+   "type": "single",
+   "obj": "3.1.e",
+   "difficulty": 2,
+   "q": "R1は10.5.0.0/16をOSPFとEIGRPの両方から学習しました。どちらのルートを、どの理由で採用しますか?",
+   "options": [
+    "メトリックが小さいほう",
+    "両方を採用して負荷分散する",
+    "EIGRPのルート。アドミニストレーティブディスタンス(90)がOSPF(110)より小さいため",
+    "OSPFのルート。AD(110)のほうが大きいため"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "同じプレフィックスでは、ADが最も小さいルートが採用されます。異なるプロトコルのメトリックは比較できません。デフォルト値: connected 0、static 1、eBGP 20、EIGRP 90、OSPF 110、RIP 120。",
+   "en": {
+    "q": "R1 learns 10.5.0.0/16 from both OSPF and EIGRP. Which route does it install, and why?",
+    "options": [
+     "Whichever has the lower metric",
+     "Both, load-balancing between them",
+     "The EIGRP route, because its administrative distance (90) is lower than OSPF’s (110)",
+     "The OSPF route, because its AD (110) is higher"
+    ],
+    "explanation": "For the same prefix, the lowest AD wins. Metrics from different protocols are not comparable. Defaults: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120."
+   }
+  },
+  {
+   "id": "mit-up-connected-local",
+   "type": "single",
+   "obj": "3.3.b",
+   "difficulty": 2,
+   "q": "G0/0にip address 192.168.1.1 255.255.255.0を設定してアップさせました。どのルートが現れますか?",
+   "options": [
+    "L 192.168.1.0/24のみ",
+    "C 192.168.1.0/24と L 192.168.1.1/32",
+    "C 192.168.1.1/24のみ",
+    "S 192.168.1.0/24と C 192.168.1.1/32"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "アドレスを持つアップ状態のインターフェイスは、サブネットのconnectedルートと、自身のアドレスの/32ローカルホストルートを追加します。",
+   "en": {
+    "q": "You configure ip address 192.168.1.1 255.255.255.0 on G0/0 and bring it up. Which routes appear?",
+    "options": [
+     "L 192.168.1.0/24 only",
+     "C 192.168.1.0/24 and L 192.168.1.1/32",
+     "C 192.168.1.1/24 only",
+     "S 192.168.1.0/24 and C 192.168.1.1/32"
+    ],
+    "explanation": "Every up interface with an address adds a connected route for its subnet and a local /32 host route for its own address."
+   }
+  },
+  {
+   "id": "mit-up-fhrp-virtual-mac",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "HSRPバージョン1のグループ10の仮想MACアドレスはどれですか?",
+   "options": [
+    "0000.0c9f.f00a",
+    "0007.b400.0a01",
+    "0000.0c07.ac0a",
+    "0000.5e00.010a"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "HSRPv1は0000.0c07.acXX(グループ番号は16進数)、VRRPは0000.5e00.01XX、HSRPv2は0000.0c9f.fXXX、GLBPは0007.b400.XXYYを使います。",
+   "en": {
+    "q": "Which virtual MAC address belongs to HSRP version 1 group 10?",
+    "options": [
+     "0000.0c9f.f00a",
+     "0007.b400.0a01",
+     "0000.0c07.ac0a",
+     "0000.5e00.010a"
+    ],
+    "explanation": "HSRPv1 uses 0000.0c07.acXX (group in hex), VRRP 0000.5e00.01XX, HSRPv2 0000.0c9f.fXXX and GLBP 0007.b400.XXYY."
+   }
+  },
+  {
+   "id": "mit-up-floating-static",
+   "type": "single",
+   "obj": "3.3.d",
+   "difficulty": 2,
+   "q": "R1はプライマリリンク経由で10.2.0.0/16をOSPFで学習しています。OSPFがそのルートを失ったときだけ使う、バックアップリンク経由のスタティックルートが必要です。フローティングスタティックにするにはどうしますか?",
+   "options": [
+    "アドミニストレーティブディスタンスを1にする",
+    "/24などの長いプレフィックスを指定する",
+    "permanentキーワードを使う",
+    "アドミニストレーティブディスタンスを110より大きくする(例: 115)"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "AD 115のスタティックルートは、OSPF(110)がルートを持つ間は負け、消えたときだけ登録されます。プレフィックスを長くすると常に優先されてしまいます。",
+   "en": {
+    "q": "R1 learns 10.2.0.0/16 by OSPF over its primary link. You want a static route over a backup link that is used only if OSPF loses the route. What makes it a floating static?",
+    "options": [
+     "Give it an administrative distance of 1",
+     "Give it a longer prefix, such as /24",
+     "Use the permanent keyword",
+     "Give it an administrative distance above 110, for example 115"
+    ],
+    "explanation": "With AD 115 the static loses to OSPF (110) while OSPF has the route and is installed only when it disappears. A longer prefix would always win."
+   }
+  },
+  {
+   "id": "mit-up-glbp-avg",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "GLBPは、どのようにホストを複数のゲートウェイに分散しますか?",
+   "options": [
+    "AVGが仮想IPへのARPに対して、異なるAVFが持つ別々の仮想MACで応答する",
+    "各ルーターが別々の仮想IPを持つ",
+    "アクティブルーターがすべてのパケットを転送し、他は待機する",
+    "DHCPでホストに複数のデフォルトゲートウェイを配布する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "1台のアクティブ仮想ゲートウェイ(AVG)が最大4つの仮想MACを割り当てるため、ホストは同じゲートウェイアドレスのまま複数のルーターに分散します。",
+   "en": {
+    "q": "How does GLBP share hosts across several gateways?",
+    "options": [
+     "The AVG answers ARP for the virtual IP with different virtual MACs belonging to different AVFs",
+     "Each router owns a different virtual IP",
+     "The active router forwards every packet and the others wait",
+     "Hosts are given several default gateways by DHCP"
+    ],
+    "explanation": "One active virtual gateway hands out up to four virtual MACs, so hosts keep one gateway address but spread across routers."
+   }
+  },
+  {
+   "id": "mit-up-host-route",
+   "type": "single",
+   "obj": "3.3.c",
+   "difficulty": 2,
+   "q": "ホストルートが使うプレフィックス長はどれですか?",
+   "options": [
+    "両方とも/0",
+    "IPv4は/30、IPv6は/127",
+    "IPv4は/32、IPv6は/128",
+    "IPv4は/24、IPv6は/64"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "ホストルートは1つのアドレスだけに一致するため、すべてのビットがネットワークビットです。",
+   "en": {
+    "q": "Which prefix lengths does a host route use?",
+    "options": [
+     "/0 for both",
+     "/30 for IPv4 and /127 for IPv6",
+     "/32 for IPv4 and /128 for IPv6",
+     "/24 for IPv4 and /64 for IPv6"
+    ],
+    "explanation": "A host route matches exactly one address, so every bit is network bits."
+   }
+  },
+  {
+   "id": "mit-up-hsrp-defaults",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "2台のルーターがデフォルト設定でHSRPを動かしています。アクティブだったR1が故障し、その後復旧しました。現在のアクティブルーターはどれですか?",
+   "options": [
+    "R1。HSRPのプリエンプションはデフォルトで有効だから",
+    "両方で負荷を分担する",
+    "R2がアクティブのまま。HSRPのプリエンプションはデフォルトで無効だから",
+    "R1。最初にアクティブだったから"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "standby preemptがないと、復旧した高プライオリティのルーターはスタンバイとして待機します。対照的に、VRRPはデフォルトでプリエンプトします。",
+   "en": {
+    "q": "Two routers run HSRP with default settings. R1 was active, failed and has come back. Which router is active now?",
+    "options": [
+     "R1, because HSRP preemption is on by default",
+     "Both, sharing the load",
+     "R2 stays active, because HSRP preemption is off by default",
+     "R1, because it was active first"
+    ],
+    "explanation": "Without standby preempt, a recovered higher-priority router waits as standby. VRRP, by contrast, preempts by default."
+   }
+  },
+  {
+   "id": "mit-up-hsrp-show-standby",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "R2のこの出力から何がわかりますか?",
+   "options": [
+    "R2は10.1.1.254のアクティブルーターである",
+    "R2のプライオリティは100で、プリエンプションは無効である",
+    "アクティブルーターは10.1.1.254である",
+    "R2はプライオリティ110でpreemptが有効なスタンバイであり、アクティブは10.1.1.2である"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Pはpreemptを意味します。R2はpreemptが有効でプライオリティ110なのにスタンバイのままなので、アクティブルーターのプライオリティのほうが高い(または同値でIPアドレスが大きい)はずです。",
+   "exhibit": "R2# show standby brief\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   110 P Standby 10.1.1.2        local           10.1.1.254",
+   "en": {
+    "q": "R2# show standby brief\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0       10   110 P Standby 10.1.1.2        local           10.1.1.254\n\nWhat does this output from R2 tell you?",
+    "options": [
+     "R2 is active for 10.1.1.254",
+     "R2 has priority 100 and preemption off",
+     "The active router is 10.1.1.254",
+     "R2 is standby with priority 110 and preempt on; 10.1.1.2 is active"
+    ],
+    "explanation": "P means preempt. Since R2 has preempt and priority 110 but is still standby, the active router must have a higher priority (or a tie with a higher IP)."
+   },
+   "flag": "正解は妥当。ただし解説の「(または同値でIPアドレスが大きい)」は不正確な可能性あり。HSRPのpreemptは相手よりプライオリティが高い場合に奪取するもので、同値の場合のIPアドレス比較ではpreemptは起きない。そのためpreemptが有効でも、同値ならアクティブ側のIPが小さくてもアクティブを維持し得る。"
+  },
+  {
+   "id": "mit-up-hsrp-track",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "HSRPのアクティブルーターのWANリンクが故障しても、アクティブのままなので、トラフィックがブラックホール化しています。解決できる設定の組み合わせはどれですか?",
+   "options": [
+    "両方のルーターを同じプライオリティにする",
+    "アクティブ側でWANインターフェイスをトラッキングしてプライオリティを下げ、スタンバイ側でpreemptを有効にする",
+    "両方のルーターでhelloタイマーを長くする",
+    "両方のルーターでpreemptを無効にする"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "トラッキングによりアクティブルーターのプライオリティが相手より下がり、preemptによって相手が引き継げます。",
+   "en": {
+    "q": "The active HSRP router’s WAN link fails but it stays active, so traffic is black-holed. Which pair of settings fixes that?",
+    "options": [
+     "Use the same priority on both routers",
+     "Track the WAN interface to lower priority on the active router, and enable preempt on the standby",
+     "Raise the hello timer on both routers",
+     "Disable preempt on both routers"
+    ],
+    "explanation": "Tracking drops the active router’s priority below its peer, and preempt lets the peer take over."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-static-link-local",
+   "type": "single",
+   "obj": "3.3.b",
+   "difficulty": 2,
+   "q": "ネクストホップにネイバーのリンクローカルアドレスFE80::2を指定してIPv6スタティックルートを書きます。コマンドに他に何を含める必要がありますか?",
+   "options": [
+    "アドミニストレーティブディスタンス",
+    "eui-64キーワード",
+    "何も必要ない",
+    "出力インターフェイス"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "同じリンクローカルアドレスはどのリンクにも存在し得るため、ルーターはどのリンクかを知るためにインターフェイスを必要とします。例: ipv6 route 2001:db8:3::/64 g0/0 fe80::2",
+   "en": {
+    "q": "You write an IPv6 static route whose next hop is the neighbor’s link-local address FE80::2. What else must the command include?",
+    "options": [
+     "An administrative distance",
+     "The eui-64 keyword",
+     "Nothing else",
+     "The exit interface"
+    ],
+    "explanation": "The same link-local address can exist on every link, so the router needs the interface to know which link: ipv6 route 2001:db8:3::/64 g0/0 fe80::2."
+   }
+  },
+  {
+   "id": "mit-up-ipv6-unicast-routing",
+   "type": "single",
+   "obj": "3.3.b",
+   "difficulty": 2,
+   "q": "ルーターの2つのインターフェイスにIPv6アドレスがありますが、一方のLANのホストはもう一方に到達できず、Router Advertisementも受け取りません。何が不足していますか?",
+   "options": [
+    "ip routing",
+    "デフォルトルート::/0",
+    "ipv6 unicast-routing",
+    "ループバックのipv6 enable"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "IOSルーターでは、ipv6 unicast-routingを設定するまで、IPv6の転送(とRAの送信)は無効です。",
+   "en": {
+    "q": "A router has IPv6 addresses on two interfaces, but hosts on one LAN cannot reach the other and get no Router Advertisements. What is missing?",
+    "options": [
+     "ip routing",
+     "A default route ::/0",
+     "ipv6 unicast-routing",
+     "ipv6 enable on the loopback"
+    ],
+    "explanation": "IPv6 forwarding (and sending RAs) is off on IOS routers until ipv6 unicast-routing is configured."
+   }
+  },
+  {
+   "id": "mit-up-lpm-24",
+   "type": "single",
+   "obj": "3.2.a",
+   "difficulty": 2,
+   "q": "R1のルーティングテーブルは表示のとおりです。10.1.1.200宛てのパケットはどこへ送られますか?",
+   "options": [
+    "192.168.14.4",
+    "192.168.15.5",
+    "192.168.13.3",
+    "192.168.12.2"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "10.1.1.200は10.1.1.0/25(.0~.127)の範囲外なので、最長一致するプレフィックスは192.168.14.4経由の10.1.1.0/24です。",
+   "exhibit": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks\nS        10.0.0.0/8 [1/0] via 192.168.12.2\nO        10.1.0.0/16 [110/20] via 192.168.13.3, GigabitEthernet0/1\nO        10.1.1.0/24 [110/30] via 192.168.14.4, GigabitEthernet0/2\nD        10.1.1.0/25 [90/3072] via 192.168.15.5, GigabitEthernet0/3",
+   "en": {
+    "q": "R1 has the routing table shown. Where does it send a packet for 10.1.1.200?",
+    "options": [
+     "192.168.14.4",
+     "192.168.15.5",
+     "192.168.13.3",
+     "192.168.12.2"
+    ],
+    "explanation": "10.1.1.200 is outside 10.1.1.0/25 (.0 to .127), so the longest matching prefix is 10.1.1.0/24 via 192.168.14.4."
+   }
+  },
+  {
+   "id": "mit-up-lpm-25",
+   "type": "single",
+   "obj": "3.2.a",
+   "difficulty": 2,
+   "q": "R1のルーティングテーブルは表示のとおりです。10.1.1.20宛てのパケットはどこへ送られますか?",
+   "options": [
+    "192.168.14.4",
+    "192.168.13.3",
+    "203.0.113.1",
+    "192.168.15.5"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "アドミニストレーティブディスタンスを考える前に、最長一致が優先されます。EIGRPの/25は、OSPFの/24より詳細です。",
+   "exhibit": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks\nS        10.0.0.0/8 [1/0] via 192.168.12.2\nO        10.1.0.0/16 [110/20] via 192.168.13.3, GigabitEthernet0/1\nO        10.1.1.0/24 [110/30] via 192.168.14.4, GigabitEthernet0/2\nD        10.1.1.0/25 [90/3072] via 192.168.15.5, GigabitEthernet0/3",
+   "en": {
+    "q": "R1 has the routing table shown. Where does it send a packet for 10.1.1.20?",
+    "options": [
+     "192.168.14.4",
+     "192.168.13.3",
+     "203.0.113.1",
+     "192.168.15.5"
+    ],
+    "explanation": "Longest prefix wins before administrative distance is considered: the EIGRP /25 is more specific than the OSPF /24."
+   }
+  },
+  {
+   "id": "mit-up-lpm-default",
+   "type": "single",
+   "obj": "3.3.a",
+   "difficulty": 2,
+   "q": "R1のルーティングテーブルは表示のとおりです。172.16.5.5宛てのパケットはどこへ送られますか?",
+   "options": [
+    "すべてのインターフェイスから送出する",
+    "デフォルトルートを使い、203.0.113.1へ",
+    "10.0.0.0/8のルートを使い、192.168.12.2へ",
+    "どこにも送らず、破棄する"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "172.16.5.5に一致するのは0.0.0.0/0だけなので、gateway of last resortが使われます。",
+   "exhibit": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks\nS        10.0.0.0/8 [1/0] via 192.168.12.2\nO        10.1.0.0/16 [110/20] via 192.168.13.3, GigabitEthernet0/1\nO        10.1.1.0/24 [110/30] via 192.168.14.4, GigabitEthernet0/2\nD        10.1.1.0/25 [90/3072] via 192.168.15.5, GigabitEthernet0/3",
+   "en": {
+    "q": "R1 has the routing table shown. Where does it send a packet for 172.16.5.5?",
+    "options": [
+     "Out every interface",
+     "203.0.113.1, using the default route",
+     "192.168.12.2, using the 10.0.0.0/8 route",
+     "Nowhere: it drops the packet"
+    ],
+    "explanation": "Nothing but 0.0.0.0/0 matches 172.16.5.5, so the gateway of last resort is used."
+   }
+  },
+  {
+   "id": "mit-up-ospf-2way-normal",
+   "type": "single",
+   "obj": "3.4.c",
+   "difficulty": 2,
+   "q": "ブロードキャストセグメントで、DROTHERのshow ip ospf neighborに、別のDROTHERが2WAY状態で表示されています。これは何を意味しますか?",
+   "options": [
+    "2つのインターフェイスのMTUが異なる",
+    "片方のルーターが誤ったエリアにいる",
+    "正常。DROTHERはDRとBDRとだけFULLになる",
+    "helloタイマーが一致していない"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "完全な隣接関係をDRとBDRに限定することで、LSAのフラッディングを減らします。DROTHER同士の2WAYは想定どおりです。",
+   "en": {
+    "q": "On a broadcast segment, show ip ospf neighbor on a DROTHER lists another DROTHER in state 2WAY. What does that mean?",
+    "options": [
+     "The MTU differs on the two interfaces",
+     "One router is in the wrong area",
+     "Normal: DROTHERs only go FULL with the DR and BDR",
+     "Their hello timers do not match"
+    ],
+    "explanation": "Limiting full adjacencies to the DR and BDR cuts LSA flooding. 2WAY between DROTHERs is expected."
+   }
+  },
+  {
+   "id": "mit-up-ospf-adjacency-mismatch",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "同じサブネットの2台のルーターがOSPFネイバーになりません。原因になる違いはどれですか?",
+   "options": [
+    "インターフェイスのプライオリティが異なる",
+    "ルーターIDが異なる",
+    "helloタイマーとdeadタイマーが異なる",
+    "OSPFプロセスIDが異なる"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "エリア、サブネット、hello/deadタイマー、認証、スタブフラグは一致が必要です。プロセスIDはローカルな値、プライオリティはDR選出に影響するだけで、ルーターIDは異なる必要があります。",
+   "en": {
+    "q": "Two routers on the same subnet will not become OSPF neighbors. Which difference would cause that?",
+    "options": [
+     "Different interface priorities",
+     "Different router IDs",
+     "Different hello and dead timers",
+     "Different OSPF process IDs"
+    ],
+    "explanation": "Area, subnet, hello/dead timers, authentication and stub flags must match. Process IDs are local, priorities only steer the DR election, and router IDs must differ."
+   }
+  },
+  {
+   "id": "mit-up-ospf-dr-election",
+   "type": "single",
+   "obj": "3.4.c",
+   "difficulty": 2,
+   "q": "4台のルーターがデフォルト設定で1つのイーサネットセグメントを共有しています。DRはどのように選ばれますか?",
+   "options": [
+    "常に最初に起動したルーター",
+    "インターフェイスプライオリティが最も高いもの、次にルーターIDが最も大きいもの",
+    "ルーターIDが最も小さいもの",
+    "インターフェイスのIPアドレスが最も小さいもの"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "まずプライオリティ(デフォルト1)、次にルーターIDで決まります。プライオリティ0はDRにもBDRにもなりません。DRが決まった後は、選出はプリエンプトされません。",
+   "en": {
+    "q": "Four routers share an Ethernet segment with default settings. How is the DR chosen?",
+    "options": [
+     "The first router to boot, always",
+     "Highest interface priority, then highest router ID",
+     "Lowest router ID",
+     "Lowest interface IP address"
+    ],
+    "explanation": "Priority (default 1) decides first, then router ID. Priority 0 means never DR or BDR. The election is not preemptive once a DR exists."
+   }
+  },
+  {
+   "id": "mit-up-ospf-link-state",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "OSPFはどのようにルーティングテーブルを構築しますか?",
+   "options": [
+    "各ルーターが30秒ごとにルーティングテーブル全体をネイバーへ送る",
+    "ルーターはネイバーが通知するホップ数を信頼する",
+    "中央のコントローラーがすべてのルーターへルートを配布する",
+    "各ルーターがLSAをフラッディングし、同じリンクステートデータベースを構築して、SPF(ダイクストラ)を実行する"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "OSPFはリンクステート型です。エリア内の全ルーターが同じ地図を共有し、最短経路を計算します。定期的にテーブル全体を送るのは、RIPなどのディスタンスベクター型です。",
+   "en": {
+    "q": "How does OSPF build its routing table?",
+    "options": [
+     "Each router sends its full routing table to neighbors every 30 seconds",
+     "Routers trust the hop count their neighbors advertise",
+     "A central controller pushes routes to every router",
+     "Each router floods LSAs, builds the same link-state database and runs SPF (Dijkstra) on it"
+    ],
+    "explanation": "OSPF is link state: everyone in the area shares a map and computes shortest paths. Periodic full tables are how distance-vector protocols like RIP work."
+   }
+  },
+  {
+   "id": "mit-up-ospf-multicast",
+   "type": "single",
+   "obj": "3.4.c",
+   "difficulty": 2,
+   "q": "ブロードキャストネットワークで、OSPFルーターはhelloをどのアドレスに送りますか?",
+   "options": [
+    "255.255.255.255",
+    "224.0.0.5",
+    "224.0.0.6",
+    "224.0.0.10"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "224.0.0.5はすべてのOSPFルーター、224.0.0.6はDRとBDRだけに届きます。224.0.0.10はEIGRPです。",
+   "en": {
+    "q": "To which address do OSPF routers send hellos on a broadcast network?",
+    "options": [
+     "255.255.255.255",
+     "224.0.0.5",
+     "224.0.0.6",
+     "224.0.0.10"
+    ],
+    "explanation": "224.0.0.5 reaches all OSPF routers; 224.0.0.6 reaches only the DR and BDR. 224.0.0.10 is EIGRP."
+   }
+  },
+  {
+   "id": "mit-up-ospf-network-wildcard",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "アドレス10.1.1.1/24を持つインターフェイスだけで、エリア0のOSPFを有効にするコマンドはどれですか?",
+   "options": [
+    "network 10.0.0.0 0.255.255.255 area 0",
+    "network 10.1.1.0 0.0.0.255 area 1",
+    "network 10.1.1.1 0.0.0.0 area 0",
+    "network 10.1.1.1 255.255.255.0 area 0"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "networkコマンドはワイルドカードマスクを使い、0.0.0.0は1つのインターフェイスアドレスだけに一致します。インターフェイスでip ospf 1 area 0を設定しても同じです。",
+   "en": {
+    "q": "Which command enables OSPF in area 0 on the interface with address 10.1.1.1/24 and no other?",
+    "options": [
+     "network 10.0.0.0 0.255.255.255 area 0",
+     "network 10.1.1.0 0.0.0.255 area 1",
+     "network 10.1.1.1 0.0.0.0 area 0",
+     "network 10.1.1.1 255.255.255.0 area 0"
+    ],
+    "explanation": "The network command uses a wildcard mask; 0.0.0.0 matches exactly one interface address. ip ospf 1 area 0 on the interface does the same."
+   }
+  },
+  {
+   "id": "mit-up-ospf-p2p",
+   "type": "single",
+   "obj": "3.4.b",
+   "difficulty": 2,
+   "q": "ルーター間イーサネットリンクの両端にip ospf network point-to-pointを設定しました。何が変わりますか?",
+   "options": [
+    "両ルーターを別のエリアにする必要がある",
+    "DRとBDRが選出されないため、隣接関係が早く確立する",
+    "リンクがhelloを送らなくなる",
+    "リンクのコストが2倍になる"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "リンク上にルーターが2台しかなければ、DRは不要です。point-to-pointは、選出とwaitタイマーを省略します。",
+   "en": {
+    "q": "You set ip ospf network point-to-point on both ends of a router-to-router Ethernet link. What changes?",
+    "options": [
+     "The routers must be in different areas",
+     "No DR or BDR is elected, so the adjacency forms faster",
+     "The link stops sending hellos",
+     "The link’s cost doubles"
+    ],
+    "explanation": "With only two routers on the link, a DR adds nothing. Point-to-point skips the election and the wait timer."
+   }
+  },
+  {
+   "id": "mit-up-ospf-passive",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "router ospf 1配下のpassive-interface g0/1は何をしますか?",
+   "options": [
+    "G0/1のサブネットを広告したまま、G0/1でのOSPF helloを停止する",
+    "G0/1のサブネットをOSPFから削除する",
+    "G0/1をshutdownする",
+    "G0/1でルートを受信するが送信しないようにする"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ルーターがいないLANインターフェイスで使うと、そこでは誰も隣接関係を作れず、LANへの到達性は維持されます。",
+   "en": {
+    "q": "What does passive-interface g0/1 do under router ospf 1?",
+    "options": [
+     "Stops OSPF hellos on G0/1 while still advertising its subnet",
+     "Removes G0/1’s subnet from OSPF",
+     "Shuts G0/1 down",
+     "Makes G0/1 accept routes but not send them"
+    ],
+    "explanation": "Use it on LAN interfaces with no routers so nobody can form an adjacency there, while the LAN stays reachable."
+   }
+  },
+  {
+   "id": "mit-up-ospf-priority-zero",
+   "type": "single",
+   "obj": "3.4.c",
+   "difficulty": 2,
+   "q": "インターフェイスのip ospf priority 0は何をしますか?",
+   "options": [
+    "そのセグメントでDRにもBDRにもならないようにする",
+    "ルーターをDRにする",
+    "インターフェイスのOSPFを無効にする",
+    "インターフェイスのコストを0にする"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "プライオリティ0のルーターも、DRとBDRとは隣接関係を作りますが、どちらの役割にもなりません。",
+   "en": {
+    "q": "What does ip ospf priority 0 do on an interface?",
+    "options": [
+     "Stops the router from becoming DR or BDR on that segment",
+     "Makes the router the DR",
+     "Disables OSPF on the interface",
+     "Sets the interface cost to 0"
+    ],
+    "explanation": "Priority 0 routers still form adjacencies with the DR and BDR, but never take either role."
+   }
+  },
+  {
+   "id": "mit-up-ospf-reference-bw",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "OSPFは、FastEthernetとGigabitEthernetのリンクに同じコスト1を割り当てます。その理由と解決方法はどれですか?",
+   "options": [
+    "両方のリンクの遅延が同じ。遅延を変更する",
+    "コストはホップ単位。ホップを追加する",
+    "デフォルトの参照帯域幅が100 Mbpsである。auto-cost reference-bandwidthで引き上げる",
+    "OSPFは帯域幅を無視する。代わりにEIGRPを使う"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "コスト = 参照帯域幅 / インターフェイス帯域幅で、1未満にはなりません。すべてのルーターで同じ参照帯域幅を設定します。",
+   "en": {
+    "q": "OSPF gives a FastEthernet and a GigabitEthernet link the same cost of 1. Why, and what fixes it?",
+    "options": [
+     "Both links have the same delay; change the delay",
+     "The cost is per hop; add more hops",
+     "The default reference bandwidth is 100 Mbps; raise it with auto-cost reference-bandwidth",
+     "OSPF ignores bandwidth; use EIGRP instead"
+    ],
+    "explanation": "Cost = reference bandwidth / interface bandwidth, never below 1. Set the same reference bandwidth on every router."
+   }
+  },
+  {
+   "id": "mit-up-ospf-rid-change",
+   "type": "single",
+   "obj": "3.4.d",
+   "difficulty": 2,
+   "q": "稼働中のルーターのOSPF router-idを変更しました。新しいIDはいつ有効になりますか?",
+   "options": [
+    "すべてのnetworkステートメントを削除した後だけ",
+    "clear ip ospf process(またはリロード)の後",
+    "直ちに",
+    "次のhelloの後"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "IOSは、OSPFプロセスがリセットされるまで古いルーターIDを保持し、その旨を警告します。",
+   "en": {
+    "q": "You change a running router’s OSPF router-id. When does the new ID take effect?",
+    "options": [
+     "Only after removing all network statements",
+     "After clear ip ospf process (or a reload)",
+     "Immediately",
+     "After the next hello"
+    ],
+    "explanation": "IOS keeps the old router ID until the OSPF process is reset, and warns you so."
+   }
+  },
+  {
+   "id": "mit-up-ospf-router-id",
+   "type": "single",
+   "obj": "3.4.d",
+   "difficulty": 2,
+   "q": "R1にはrouter-idコマンドがなく、ループバック10.0.0.1と、物理インターフェイス192.168.1.1、172.16.1.1があり、すべてアップしています。OSPFルーターIDはどれですか?",
+   "options": [
+    "10.0.0.1",
+    "192.168.1.1",
+    "172.16.1.1",
+    "0.0.0.0"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "優先順位は、router-idコマンド、次に最大のループバックアドレス、次に最大の物理インターフェイスアドレスです。ループバックはどの物理インターフェイスよりも優先されます。",
+   "en": {
+    "q": "R1 has no router-id command, a loopback 10.0.0.1 and physical interfaces 192.168.1.1 and 172.16.1.1, all up. What is its OSPF router ID?",
+    "options": [
+     "10.0.0.1",
+     "192.168.1.1",
+     "172.16.1.1",
+     "0.0.0.0"
+    ],
+    "explanation": "Order: the router-id command, then the highest loopback address, then the highest physical interface address. A loopback beats any physical interface."
+   }
+  },
+  {
+   "id": "mit-up-ospf-timers",
+   "type": "single",
+   "obj": "3.4.a",
+   "difficulty": 2,
+   "q": "イーサネット(ブロードキャスト)インターフェイスで、OSPFのhello間隔とdead間隔のデフォルトはどれですか?",
+   "options": [
+    "30秒と120秒",
+    "5秒と15秒",
+    "60秒と180秒",
+    "10秒と40秒"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ブロードキャストとポイントツーポイントのネットワークのデフォルトは10/40です。dead間隔はhello 4回分です。",
+   "en": {
+    "q": "What are the default OSPF hello and dead intervals on an Ethernet (broadcast) interface?",
+    "options": [
+     "30 seconds and 120 seconds",
+     "5 seconds and 15 seconds",
+     "60 seconds and 180 seconds",
+     "10 seconds and 40 seconds"
+    ],
+    "explanation": "Broadcast and point-to-point networks default to 10/40. The dead interval is four hellos."
+   }
+  },
+  {
+   "id": "mit-up-route-metric-brackets",
+   "type": "single",
+   "obj": "3.1.f",
+   "difficulty": 2,
+   "q": "「O 10.1.0.0/16 [110/20] via 192.168.13.3」というエントリの110と20は、何を意味しますか?",
+   "options": [
+    "110はアドミニストレーティブディスタンス、20はOSPFコスト",
+    "110はコスト、20はアドミニストレーティブディスタンス",
+    "110はプロセスID、20はエリア",
+    "110はホップ数、20は経過秒数"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ルーティングテーブルの角括弧は[AD/メトリック]です。ADは情報源を比較し、メトリックは同じプロトコル内の経路を比較します。",
+   "en": {
+    "q": "In the entry \"O 10.1.0.0/16 [110/20] via 192.168.13.3\", what do 110 and 20 mean?",
+    "options": [
+     "110 is the administrative distance and 20 is the OSPF cost",
+     "110 is the cost and 20 is the administrative distance",
+     "110 is the process ID and 20 is the area",
+     "110 is the hop count and 20 is the age in seconds"
+    ],
+    "explanation": "Routing table brackets are [AD/metric]. AD compares sources; the metric compares paths within one protocol."
+   }
+  },
+  {
+   "id": "mit-up-static-default",
+   "type": "single",
+   "obj": "3.3.a",
+   "difficulty": 2,
+   "q": "拠点ルーターに、203.0.113.1のISPへ向かうデフォルトルートを設定するコマンドはどれですか?",
+   "options": [
+    "ip default-gateway 203.0.113.1",
+    "ip route 0.0.0.0 255.255.255.255 203.0.113.1",
+    "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+    "ip route 255.255.255.255 0.0.0.0 203.0.113.1"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "デフォルトルートは、ネットワーク0.0.0.0、マスク0.0.0.0ですべてに一致します。ip default-gatewayは、ホストやルーティングしないレイヤ2スイッチ向けです。",
+   "en": {
+    "q": "Which command gives a branch router a default route to its ISP at 203.0.113.1?",
+    "options": [
+     "ip default-gateway 203.0.113.1",
+     "ip route 0.0.0.0 255.255.255.255 203.0.113.1",
+     "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+     "ip route 255.255.255.255 0.0.0.0 203.0.113.1"
+    ],
+    "explanation": "A default route matches everything: network 0.0.0.0 with mask 0.0.0.0. ip default-gateway is for hosts and Layer 2 switches that do not route."
+   }
+  },
+  {
+   "id": "mit-up-static-recursive",
+   "type": "single",
+   "obj": "3.3.b",
+   "difficulty": 2,
+   "q": "ネクストホップアドレスだけを指定し、ルーターが出力インターフェイスを見つけるためにそのアドレスを検索する必要があるスタティックルートはどれですか?",
+   "options": [
+    "直接接続スタティックルート",
+    "完全指定スタティックルート",
+    "フローティングスタティックルート",
+    "再帰スタティックルート"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "再帰ルートはネクストホップだけ、直接接続はインターフェイスだけ、完全指定は両方を指定します。",
+   "en": {
+    "q": "Which kind of static route names only the next-hop address, so the router must look that address up to find the exit interface?",
+    "options": [
+     "A directly attached static route",
+     "A fully specified static route",
+     "A floating static route",
+     "A recursive static route"
+    ],
+    "explanation": "Recursive routes give just the next hop; directly attached give just the interface; fully specified give both."
+   }
+  },
+  {
+   "id": "mit-up-vrrp-standard",
+   "type": "single",
+   "obj": "3.5",
+   "difficulty": 2,
+   "q": "VRRPとHSRPの比較として正しいものはどれですか?",
+   "options": [
+    "VRRPはオープン標準で役割はmasterとbackup。HSRPはCisco独自でactiveとstandby",
+    "VRRPはCisco独自、HSRPがオープン標準",
+    "VRRPはデフォルトで負荷分散するが、HSRPはしない",
+    "VRRPは仮想IPアドレスを使わない"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "どちらもホストに1つの仮想ゲートウェイを提供します。複数のルーターにホストを分散するのはGLBPです。",
+   "en": {
+    "q": "Which statement compares VRRP and HSRP correctly?",
+    "options": [
+     "VRRP is an open standard whose roles are master and backup; HSRP is Cisco proprietary with active and standby",
+     "VRRP is Cisco proprietary; HSRP is the open standard",
+     "VRRP load-balances by default; HSRP does not",
+     "VRRP does not use a virtual IP address"
+    ],
+    "explanation": "Both give hosts one virtual gateway. GLBP is the one that balances hosts across several routers."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-dora",
+   "type": "single",
+   "obj": "4.6",
+   "difficulty": 2,
+   "q": "クライアントが最初にアドレスを取得するとき、4つのDHCPメッセージはどの順で交換されますか?",
+   "options": [
+    "Discover, Request, Offer, Acknowledge",
+    "Offer, Discover, Acknowledge, Request",
+    "Discover, Offer, Request, Acknowledge",
+    "Request, Offer, Discover, Acknowledge"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "DORAです。クライアントがDiscoverをブロードキャストし、サーバーがOfferし、クライアントが1つのOfferをRequestし、そのサーバーがAcknowledgeします。",
+   "en": {
+    "q": "In what order are the four DHCP messages exchanged when a client first gets an address?",
+    "options": [
+     "Discover, Request, Offer, Acknowledge",
+     "Offer, Discover, Acknowledge, Request",
+     "Discover, Offer, Request, Acknowledge",
+     "Request, Offer, Discover, Acknowledge"
+    ],
+    "explanation": "DORA: the client broadcasts a Discover, servers Offer, the client Requests one offer, and that server Acknowledges."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-exclude",
+   "type": "single",
+   "obj": "4.6",
+   "difficulty": 2,
+   "q": "CiscoのDHCPサーバーが192.168.1.1~192.168.1.10をリースしないようにするコマンドはどれですか?",
+   "options": [
+    "no network 192.168.1.1 192.168.1.10",
+    "ip dhcp reserve 192.168.1.1 192.168.1.10",
+    "ip dhcp excluded-address 192.168.1.1 192.168.1.10(グローバルコンフィギュレーション)",
+    "excluded-address 192.168.1.1 192.168.1.10(プール内)"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "除外設定はプール内ではなくグローバルで行い、プールがリースを始める前に入力します。",
+   "en": {
+    "q": "Which command stops a Cisco DHCP server from leasing 192.168.1.1 to 192.168.1.10?",
+    "options": [
+     "no network 192.168.1.1 192.168.1.10",
+     "ip dhcp reserve 192.168.1.1 192.168.1.10",
+     "ip dhcp excluded-address 192.168.1.1 192.168.1.10 (global configuration)",
+     "excluded-address 192.168.1.1 192.168.1.10 (inside the pool)"
+    ],
+    "explanation": "Exclusions are global, not part of the pool, and should be entered before the pool starts leasing."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-ports",
+   "type": "single",
+   "obj": "4.6",
+   "difficulty": 2,
+   "q": "IPv4のDHCPが使うトランスポートプロトコルとポートはどれですか?",
+   "options": [
+    "サーバーはUDP 67、クライアントはUDP 68",
+    "サーバーはTCP 67、クライアントはTCP 68",
+    "サーバーはUDP 68、クライアントはUDP 67",
+    "UDP 546と547"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "DHCPv4サーバーはUDP 67、クライアントはUDP 68で待ち受けます。UDP 546と547はDHCPv6です。",
+   "en": {
+    "q": "Which transport and ports does DHCP for IPv4 use?",
+    "options": [
+     "UDP 67 on the server and UDP 68 on the client",
+     "TCP 67 on the server and TCP 68 on the client",
+     "UDP 68 on the server and UDP 67 on the client",
+     "UDP 546 and 547"
+    ],
+    "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. UDP 546 and 547 are DHCPv6."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-relay",
+   "type": "single",
+   "obj": "4.6",
+   "difficulty": 2,
+   "q": "VLAN 20のクライアントは、別のサブネットのDHCPサーバーからアドレスを取得する必要があります。クライアントのゲートウェイとなるルーターインターフェイスに何を設定しますか?",
+   "options": [
+    "そのインターフェイスでip dhcp pool",
+    "ip dhcp snooping trust",
+    "ip address dhcp",
+    "ip helper-addressにサーバーのアドレスを指定"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "DHCP Discoverはブロードキャストで、ルーターはブロードキャストを転送しません。ip helper-addressは、インターフェイスがユニキャストでサーバーへ中継するようにします。",
+   "en": {
+    "q": "Clients in VLAN 20 must get addresses from a DHCP server in another subnet. What do you configure on the router interface that is the clients’ gateway?",
+    "options": [
+     "ip dhcp pool on that interface",
+     "ip dhcp snooping trust",
+     "ip address dhcp",
+     "ip helper-address followed by the server’s address"
+    ],
+    "explanation": "DHCP Discovers are broadcasts and routers do not forward broadcasts. ip helper-address makes the interface relay them to the server as unicast."
+   }
+  },
+  {
+   "id": "mit-up-dns-aaaa",
+   "type": "single",
+   "obj": "4.3",
+   "difficulty": 2,
+   "q": "ユーザーはwww.example.comにIPv4では到達できますが、IPv6では到達できません。サイトのIPv6アドレスを保持するDNSレコードはどれですか?",
+   "options": [
+    "PTR",
+    "CNAME",
+    "AAAA",
+    "A"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "Aレコードは名前をIPv4アドレスに、AAAAはIPv6アドレスに対応付けます。PTRはアドレスから名前への逆引き、CNAMEは別名です。",
+   "en": {
+    "q": "A user can reach www.example.com over IPv4 but not IPv6. Which DNS record would hold the site’s IPv6 address?",
+    "options": [
+     "PTR",
+     "CNAME",
+     "AAAA",
+     "A"
+    ],
+    "explanation": "A records map names to IPv4 addresses, AAAA to IPv6. PTR maps addresses back to names; CNAME is an alias for another name."
+   }
+  },
+  {
+   "id": "mit-up-dns-cname",
+   "type": "single",
+   "obj": "4.3",
+   "difficulty": 2,
+   "q": "shop.example.comを、web1.example.comというホストの別名にするDNSレコードタイプはどれですか?",
+   "options": [
+    "MX",
+    "NS",
+    "CNAME",
+    "A"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "CNAMEは名前を別の正式名(canonical name)に向けます。正式名には、別途AまたはAAAAレコードが必要です。",
+   "en": {
+    "q": "Which DNS record type makes shop.example.com an alias of a host named web1.example.com?",
+    "options": [
+     "MX",
+     "NS",
+     "CNAME",
+     "A"
+    ],
+    "explanation": "A CNAME points one name at another canonical name, which then needs its own A or AAAA record."
+   }
+  },
+  {
+   "id": "mit-up-dns-mx",
+   "type": "single",
+   "obj": "4.3",
+   "difficulty": 2,
+   "q": "他の組織から@example.com宛てのメールが配送できません。最初に確認すべきレコードはどれですか?",
+   "options": [
+    "www.example.comのAAAAレコード",
+    "example.comのMXレコード",
+    "メールサーバーのNSレコード",
+    "WebサーバーのPTRレコード"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "送信側は、MXレコードでドメインのメールサーバーを調べ、その名前をAまたはAAAAレコードで解決します。",
+   "en": {
+    "q": "Other organisations cannot deliver email to @example.com. Which record should you check first?",
+    "options": [
+     "The AAAA record for www.example.com",
+     "The MX record for example.com",
+     "The NS record for the mail server",
+     "The PTR record for the web server"
+    ],
+    "explanation": "Senders look up MX records to find the mail servers for a domain, then resolve those names with A or AAAA records."
+   }
+  },
+  {
+   "id": "mit-up-dns-ns",
+   "type": "single",
+   "obj": "4.3",
+   "difficulty": 2,
+   "q": "NSレコードはリゾルバーに何を伝えますか?",
+   "options": [
+    "ゾーンの頂点(apex)の別名",
+    "どのサーバーがゾーンの権威サーバーか",
+    "どのサーバーがゾーンのメールを扱うか",
+    "ゾーンのIPv6プレフィックス"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "NSレコードは、ゾーンを権威ネームサーバーに委任します。DNSの問い合わせはUDP 53を使います(大きな応答やゾーン転送はTCP 53)。",
+   "en": {
+    "q": "What does an NS record tell a resolver?",
+    "options": [
+     "An alias for the zone apex",
+     "Which servers are authoritative for a zone",
+     "Which server handles mail for the zone",
+     "The zone’s IPv6 prefix"
+    ],
+    "explanation": "NS records delegate a zone to its authoritative name servers. DNS queries use UDP 53 (TCP 53 for large responses and zone transfers)."
+   }
+  },
+  {
+   "id": "mit-up-dns-ptr",
+   "type": "single",
+   "obj": "4.3",
+   "difficulty": 2,
+   "q": "サーバーはクライアントのアドレスを記録していますが、ホスト名を知りたいとします。逆引きに応答するレコードタイプはどれですか?",
+   "options": [
+    "PTR",
+    "NS",
+    "A",
+    "CNAME"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "PTRレコードはin-addr.arpa(IPv4)とip6.arpa(IPv6)ゾーンにあり、アドレスを名前に対応付けます。",
+   "en": {
+    "q": "A server logs client addresses but you want their hostnames. Which record type answers a reverse lookup?",
+    "options": [
+     "PTR",
+     "NS",
+     "A",
+     "CNAME"
+    ],
+    "explanation": "PTR records live in the in-addr.arpa (IPv4) and ip6.arpa (IPv6) zones and map addresses to names."
+   }
+  },
+  {
+   "id": "mit-up-ftp-ports",
+   "type": "single",
+   "obj": "4.9",
+   "difficulty": 2,
+   "q": "アクティブモードのFTPが使うポートはどれですか?",
+   "options": [
+    "制御にTCP 20、データにTCP 21",
+    "制御にTCP 21、データにTCP 20",
+    "両方ともUDP 69",
+    "両方ともTCP 22"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "FTPは制御コネクションをTCP 21に維持します。アクティブモードではサーバーがTCP 20からデータコネクションを開き、パッシブモードではサーバーが指定したポートへクライアントが接続します。",
+   "en": {
+    "q": "Which ports does FTP use in active mode?",
+    "options": [
+     "TCP 20 for control and TCP 21 for data",
+     "TCP 21 for control and TCP 20 for data",
+     "UDP 69 for both",
+     "TCP 22 for both"
+    ],
+    "explanation": "FTP keeps a control connection on TCP 21. In active mode the server opens data connections from TCP 20; in passive mode the client opens them to a port the server names."
+   }
+  },
+  {
+   "id": "mit-up-nat-inside-local",
+   "type": "single",
+   "obj": "4.1",
+   "difficulty": 2,
+   "q": "NATの用語で、inside localアドレスとは何ですか?",
+   "options": [
+    "内部ネットワークのホストのプライベートアドレス",
+    "内部ホストを表すパブリックアドレス",
+    "インターネット上のサーバーのアドレス",
+    "ルーターの外部インターフェイスのアドレス"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "inside localはホストの実際の(通常はプライベート)アドレス、inside globalは変換後のパブリックアドレスです。",
+   "en": {
+    "q": "In NAT terms, what is the inside local address?",
+    "options": [
+     "The private address of a host on the inside network",
+     "The public address that represents the inside host",
+     "The address of a server on the internet",
+     "The router’s outside interface address"
+    ],
+    "explanation": "Inside local is the host’s real (usually private) address; inside global is the public address it is translated to."
+   }
+  },
+  {
+   "id": "mit-up-nat-interfaces",
+   "type": "single",
+   "obj": "4.1",
+   "difficulty": 2,
+   "q": "ACLとoverloadでPATを設定しましたが、show ip nat translationsは空のままです。最も可能性が高い設定漏れはどれですか?",
+   "options": [
+    "インターフェイスのip nat insideとip nat outside",
+    "ip routing",
+    "内部ネットワークへのスタティックルート",
+    "service nat enable"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "NATは、insideに指定したインターフェイスからoutsideに指定したインターフェイスへ通過するトラフィックだけを対象にします。",
+   "en": {
+    "q": "PAT is configured with an ACL and overload, but show ip nat translations stays empty. What is the most likely omission?",
+    "options": [
+     "ip nat inside and ip nat outside on the interfaces",
+     "ip routing",
+     "A static route for the inside network",
+     "service nat enable"
+    ],
+    "explanation": "NAT only considers traffic crossing from an inside-marked interface to an outside-marked one."
+   }
+  },
+  {
+   "id": "mit-up-nat-pat",
+   "type": "single",
+   "obj": "4.1",
+   "difficulty": 2,
+   "q": "ポート番号を追跡することで、多数の内部ホストが1つのパブリックアドレスを共有できるキーワードはどれですか?",
+   "options": [
+    "static",
+    "extendable",
+    "prefix-length",
+    "overload"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ip nat inside source list 1 interface g0/1 overloadはPATで、インターネット境界で最も一般的なNATです。",
+   "en": {
+    "q": "Which keyword lets many inside hosts share one public address by tracking port numbers?",
+    "options": [
+     "static",
+     "extendable",
+     "prefix-length",
+     "overload"
+    ],
+    "explanation": "ip nat inside source list 1 interface g0/1 overload is PAT, the most common form of NAT on the internet edge."
+   }
+  },
+  {
+   "id": "mit-up-nat-pool-exhausted",
+   "type": "single",
+   "obj": "4.1",
+   "difficulty": 2,
+   "q": "ダイナミックNAT(overloadなし)のプールにパブリックアドレスが4個あり、すべて使用中です。5台目の内部ホストのトラフィックはどうなりますか?",
+   "options": [
+    "ポート番号を使ってアドレスを共有する",
+    "ルーターの外部アドレスに変換される",
+    "いずれかの変換がタイムアウトするまで破棄される",
+    "変換されずに送信される"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "ダイナミックNATは、内部アドレス1つをプールアドレス1つに対応付けます。アドレスを共有するのはPATだけです。",
+   "en": {
+    "q": "Dynamic NAT (without overload) has a pool of 4 public addresses, all in use. What happens to a fifth inside host’s traffic?",
+    "options": [
+     "It shares an address using port numbers",
+     "It is translated to the router’s outside address",
+     "It is dropped until a translation times out",
+     "It is sent untranslated"
+    ],
+    "explanation": "Dynamic NAT maps one inside address to one pool address. Only PAT shares addresses."
+   }
+  },
+  {
+   "id": "mit-up-nat-static-cmd",
+   "type": "single",
+   "obj": "4.1",
+   "difficulty": 2,
+   "q": "内部のWebサーバー192.168.1.10を、203.0.113.10として公開するコマンドはどれですか?",
+   "options": [
+    "ip nat outside source static 192.168.1.10 203.0.113.10",
+    "ip nat inside source static 203.0.113.10 192.168.1.10",
+    "ip nat pool WEB 203.0.113.10 192.168.1.10",
+    "ip nat inside source static 192.168.1.10 203.0.113.10"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "スタティックNATは、inside localアドレス、次にinside globalアドレスの順で指定します。インターフェイスにはip nat insideとip nat outsideも必要です。",
+   "en": {
+    "q": "Which command publishes the inside web server 192.168.1.10 as 203.0.113.10?",
+    "options": [
+     "ip nat outside source static 192.168.1.10 203.0.113.10",
+     "ip nat inside source static 203.0.113.10 192.168.1.10",
+     "ip nat pool WEB 203.0.113.10 192.168.1.10",
+     "ip nat inside source static 192.168.1.10 203.0.113.10"
+    ],
+    "explanation": "Static NAT lists the inside local address first, then the inside global. Interfaces still need ip nat inside and ip nat outside."
+   }
+  },
+  {
+   "id": "mit-up-ntp-stratum",
+   "type": "single",
+   "obj": "4.2",
+   "difficulty": 2,
+   "q": "R1は、ストラタム2のNTPサーバーに同期します。R1が通知するストラタムはいくつですか?",
+   "options": [
+    "16",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "基準クロックから1ホップ離れるごとに1増えます。ストラタム16は未同期を意味し、ntp masterのデフォルトはストラタム8です。",
+   "en": {
+    "q": "R1 synchronises to an NTP server at stratum 2. What stratum does R1 report?",
+    "options": [
+     "16",
+     "3",
+     "2",
+     "1"
+    ],
+    "explanation": "Each hop away from the reference clock adds one. Stratum 16 means unsynchronised; ntp master defaults to stratum 8."
+   }
+  },
+  {
+   "id": "mit-up-ntp-why",
+   "type": "single",
+   "obj": "4.2",
+   "difficulty": 2,
+   "q": "ネットワーク内のすべての機器が、NTPで時刻を同期すべき理由はどれですか?",
+   "options": [
+    "DHCPリースが期限切れにならないようにするため",
+    "複数の機器のイベントを突き合わせるときに、ログのタイムスタンプが揃うようにするため",
+    "ルーティングプロトコルがコンバージできるようにするため",
+    "SSHはNTPがないと接続を拒否するため"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "正確で一貫した時刻は、syslogを障害対応や監査に役立てるために必要で、証明書の確認にも必要です。",
+   "en": {
+    "q": "Why should every device in the network synchronise its clock with NTP?",
+    "options": [
+     "So DHCP leases never expire",
+     "So log timestamps line up when you correlate events across devices",
+     "So routing protocols can converge",
+     "Because SSH refuses connections without NTP"
+    ],
+    "explanation": "Accurate, consistent time makes syslog useful for troubleshooting and audits, and is needed for certificate checks."
+   }
+  },
+  {
+   "id": "mit-up-qos-ef",
+   "type": "single",
+   "obj": "4.7",
+   "difficulty": 2,
+   "q": "音声をExpedited ForwardingとしてマーキングするDSCP値はどれですか?",
+   "options": [
+    "0",
+    "46",
+    "34",
+    "26"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "EFは46です。AF41は34、AF31は26、0はベストエフォート(デフォルト)です。",
+   "en": {
+    "q": "Which DSCP value marks voice as Expedited Forwarding?",
+    "options": [
+     "0",
+     "46",
+     "34",
+     "26"
+    ],
+    "explanation": "EF is 46. AF41 is 34, AF31 is 26, and 0 is best effort (default)."
+   }
+  },
+  {
+   "id": "mit-up-qos-llq",
+   "type": "single",
+   "obj": "4.7",
+   "difficulty": 2,
+   "q": "音声に完全優先キューを与え、他のクラスが残りの帯域を共有するキューイング方式はどれですか?",
+   "options": [
+    "FIFO",
+    "重み付けランダム早期検出(WRED)",
+    "ポリシング",
+    "LLQ(低遅延キューイング)"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "LLQはCBWFQに優先キューを加えたもので、ポリシーマップのpriorityコマンドで設定します。優先キューはポリシングされ、他のキューを枯渇させないようにします。",
+   "en": {
+    "q": "Which queuing method gives voice a strict-priority queue while other classes share the remaining bandwidth?",
+    "options": [
+     "FIFO",
+     "Weighted random early detection",
+     "Policing",
+     "LLQ (low latency queuing)"
+    ],
+    "explanation": "LLQ is CBWFQ plus a priority queue, configured with the priority command in a policy map. The priority queue is policed so it cannot starve the rest."
+   }
+  },
+  {
+   "id": "mit-up-qos-shape-police",
+   "type": "single",
+   "obj": "4.7",
+   "difficulty": 2,
+   "q": "ポリシングとシェーピングの違いは何ですか?",
+   "options": [
+    "どちらもトラフィックをバッファーするが、ポリシングのほうがメモリを多く使う",
+    "どのプラットフォームでも、ポリシングはインバウンドのみ、シェーピングはアウトバウンドのみで動作する",
+    "ポリシングは超過トラフィックを破棄または再マーキングし、シェーピングはバッファーして後で送る",
+    "シェーピングは超過トラフィックを破棄し、ポリシングはバッファーする"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "ISPは契約速度でポリシングすることが多いため、顧客はそれを超えないようアウトバウンドでシェーピングします。",
+   "en": {
+    "q": "What is the difference between policing and shaping?",
+    "options": [
+     "Both buffer traffic, but policing uses more memory",
+     "Policing only works inbound and shaping only outbound on every platform",
+     "Policing drops or re-marks traffic over the rate; shaping buffers it and sends it later",
+     "Shaping drops excess traffic; policing buffers it"
+    ],
+    "explanation": "An ISP often polices to the contracted rate, so the customer shapes outbound to stay under it."
+   }
+  },
+  {
+   "id": "mit-up-qos-trust-boundary",
+   "type": "single",
+   "obj": "4.7",
+   "difficulty": 2,
+   "q": "音声パケットはIPフォンからEFのマーキングで送出されますが、ルーターに届くと0になっています。考えられる原因はどれですか?",
+   "options": [
+    "EFは有効なDSCP値ではない",
+    "アクセススイッチのポートが電話のマーキングを信頼せず、書き換えている",
+    "ルーターのポリシーマップに優先キューがない",
+    "電話がデータVLANにある"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "mls qosが有効な場合、ポートはデフォルトで信頼されず、マーキングがリセットされます。mls qos trust(およびtrust device cisco-phone)で、信頼境界を電話まで広げます。",
+   "en": {
+    "q": "Voice packets leave the IP phone marked EF but arrive at the router marked 0. What is the likely cause?",
+    "options": [
+     "EF is not a valid DSCP value",
+     "The access switch port does not trust the phone’s markings and rewrites them",
+     "The router’s policy map is missing a priority queue",
+     "The phone is in the data VLAN"
+    ],
+    "explanation": "With mls qos enabled, ports are untrusted by default and reset markings. Extend the trust boundary to the phone with mls qos trust (and trust device cisco-phone)."
+   }
+  },
+  {
+   "id": "mit-up-snmp-inform",
+   "type": "single",
+   "obj": "4.4",
+   "difficulty": 2,
+   "q": "SNMPのTrapとInformの違いは何ですか?",
+   "options": [
+    "Trapは暗号化されるが、Informは暗号化されない",
+    "Informは値を読み取り、Trapは値を書き込む",
+    "Informはマネージャーが確認応答するためエージェントは再送できるが、Trapは確認応答されない",
+    "Informはマネージャーからエージェントへ送られる"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "どちらもエージェントから自発的に送るメッセージです。値の読み取りはGet、書き込みはSetです。",
+   "en": {
+    "q": "What is the difference between an SNMP Trap and an Inform?",
+    "options": [
+     "Traps are encrypted and Informs are not",
+     "Informs read values and Traps write them",
+     "The manager acknowledges an Inform, so the agent can resend it; a Trap is not acknowledged",
+     "Informs are sent by the manager to the agent"
+    ],
+    "explanation": "Both are unsolicited messages from the agent. Gets read values, Sets write them."
+   }
+  },
+  {
+   "id": "mit-up-snmp-mib",
+   "type": "single",
+   "obj": "4.4",
+   "difficulty": 2,
+   "q": "sysNameのような、SNMPで読み取れる個々の変数を識別するものはどれですか?",
+   "options": [
+    "YANGモジュール名",
+    "MIB内のOID",
+    "コミュニティ文字列",
+    "syslogのファシリティ"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "MIB(管理情報ベース)は変数をツリー構造で整理し、各変数にはオブジェクト識別子があります。sysNameは1.3.6.1.2.1.1.5.0です。",
+   "en": {
+    "q": "What identifies an individual variable, such as sysName, that SNMP can read?",
+    "options": [
+     "A YANG module name",
+     "An OID in the MIB",
+     "A community string",
+     "A syslog facility"
+    ],
+    "explanation": "The Management Information Base organises variables in a tree; each has an object identifier such as 1.3.6.1.2.1.1.5.0 for sysName."
+   }
+  },
+  {
+   "id": "mit-up-snmp-ports",
+   "type": "single",
+   "obj": "4.4",
+   "difficulty": 2,
+   "q": "SNMPが使うポートはどれですか?",
+   "options": [
+    "エージェントはUDP 162、マネージャーはUDP 161",
+    "エージェントはUDP 161で待ち受け、マネージャーはUDP 162でTrapを受信する",
+    "エージェントはTCP 161で待ち受け、TrapはTCP 162へ送る",
+    "すべてUDP 514"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "NMSは161でエージェントに問い合わせ(Get、Set)、エージェントは自発的なTrapとInformをNMSの162へ送ります。",
+   "en": {
+    "q": "Which ports does SNMP use?",
+    "options": [
+     "UDP 162 on agents; UDP 161 on managers",
+     "Agents listen on UDP 161; managers receive traps on UDP 162",
+     "Agents listen on TCP 161; traps go to TCP 162",
+     "UDP 514 for everything"
+    ],
+    "explanation": "The NMS polls agents on 161 (Get, Set) and agents send unsolicited Traps and Informs to the NMS on 162."
+   }
+  },
+  {
+   "id": "mit-up-snmp-v3",
+   "type": "single",
+   "obj": "4.4",
+   "difficulty": 2,
+   "q": "認証と暗号化の両方を提供するSNMPのバージョンとレベルはどれですか?",
+   "options": [
+    "SNMPv3のauthPriv",
+    "SNMPv2cの読み取り専用コミュニティ",
+    "SNMPv3のauthNoPriv",
+    "SNMPv1の読み書きコミュニティ"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "v1とv2cはコミュニティ文字列を平文で送ります。v3はユーザーを導入し、noAuthNoPriv、authNoPriv(完全性)、authPriv(完全性と暗号化)があります。",
+   "en": {
+    "q": "Which SNMP version and level gives both authentication and encryption?",
+    "options": [
+     "SNMPv3 with authPriv",
+     "SNMPv2c with a read-only community",
+     "SNMPv3 with authNoPriv",
+     "SNMPv1 with a read-write community"
+    ],
+    "explanation": "v1 and v2c send community strings in clear text. v3 adds users: noAuthNoPriv, authNoPriv (integrity) and authPriv (integrity and encryption)."
+   }
+  },
+  {
+   "id": "mit-up-ssh-only-vty",
+   "type": "single",
+   "obj": "4.8",
+   "difficulty": 2,
+   "q": "ローカルユーザー名で照合するSSHログインだけを許可する、VTYラインのコマンドはどれですか?",
+   "options": [
+    "loginとtransport input all",
+    "password ciscoとtransport input telnet ssh",
+    "login localとtransport output ssh",
+    "login localとtransport input ssh"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "transport inputは着信で許可するプロトコルを制御し、login localはusernameのデータベースを使います。SSHはTCP 22、TelnetはTCP 23で平文です。",
+   "en": {
+    "q": "Which VTY line commands allow only SSH logins checked against local usernames?",
+    "options": [
+     "login and transport input all",
+     "password cisco and transport input telnet ssh",
+     "login local and transport output ssh",
+     "login local and transport input ssh"
+    ],
+    "explanation": "transport input controls which protocols may connect in; login local uses the username database. SSH uses TCP 22, Telnet TCP 23 in clear text."
+   }
+  },
+  {
+   "id": "mit-up-ssh-prereqs",
+   "type": "single",
+   "obj": "4.8",
+   "difficulty": 2,
+   "q": "新しいスイッチでcrypto key generate rsaが失敗します。先に何が必要ですか?",
+   "options": [
+    "enable secret",
+    "VTYラインのtransport input ssh",
+    "IPアドレスを持つSVI",
+    "デフォルト以外のホスト名とip domain-name"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "RSAキーの名前はhostname.domain-nameになるため、両方の設定が必要です。VTYの設定とアドレス設定は、後で実際にログインするために必要です。",
+   "en": {
+    "q": "crypto key generate rsa fails on a new switch. What does it need first?",
+    "options": [
+     "An enable secret",
+     "transport input ssh on the VTY lines",
+     "An SVI with an IP address",
+     "A hostname other than the default and an ip domain-name"
+    ],
+    "explanation": "The RSA key is named after hostname.domain-name, so both must be set. VTY settings and addressing are needed later to actually log in."
+   }
+  },
+  {
+   "id": "mit-up-syslog-buffered",
+   "type": "single",
+   "obj": "4.5",
+   "difficulty": 2,
+   "q": "logging buffered 5を設定しました。バッファーに保存されるメッセージはどれですか?",
+   "options": [
+    "重大度5のみ",
+    "重大度5~7",
+    "重大度0~4",
+    "重大度0~5"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "ログレベルは、指定したレベルと、それより重大なもの(番号が小さいもの)をすべて含みます。",
+   "en": {
+    "q": "You configure logging buffered 5. Which messages are kept in the buffer?",
+    "options": [
+     "Only severity 5",
+     "Severities 5 to 7",
+     "Severities 0 to 4",
+     "Severities 0 to 5"
+    ],
+    "explanation": "A logging level includes that level and everything more severe (lower numbers)."
+   }
+  },
+  {
+   "id": "mit-up-syslog-format",
+   "type": "single",
+   "obj": "4.5",
+   "difficulty": 2,
+   "q": "次のメッセージで、LINEPROTOと5は何を表しますか?",
+   "options": [
+    "プロセス名とCPU使用率",
+    "ファシリティと重大度(notification)",
+    "重大度とファシリティ",
+    "ニーモニックとシーケンス番号"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "形式は%FACILITY-SEVERITY-MNEMONIC: 説明です。UPDOWNがニーモニックです。タイムスタンプの表示にはservice timestamps log datetimeが必要です。",
+   "exhibit": "*Oct  4 09:14:02.511: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down",
+   "en": {
+    "q": "*Oct  4 09:14:02.511: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\n\nIn the message below, what are LINEPROTO and 5?",
+    "options": [
+     "The process name and the CPU usage",
+     "The facility and the severity (notification)",
+     "The severity and the facility",
+     "The mnemonic and the sequence number"
+    ],
+    "explanation": "The format is %FACILITY-SEVERITY-MNEMONIC: description. UPDOWN is the mnemonic. The timestamp needs service timestamps log datetime."
+   }
+  },
+  {
+   "id": "mit-up-syslog-levels",
+   "type": "single",
+   "obj": "4.5",
+   "difficulty": 2,
+   "q": "syslogの重大度レベルで「warning」はどれですか?",
+   "options": [
+    "2",
+    "5",
+    "6",
+    "4"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "0 emergency、1 alert、2 critical、3 error、4 warning、5 notification、6 informational、7 debuggingです。数字が小さいほど重大です。",
+   "en": {
+    "q": "Which syslog severity level is \"warning\"?",
+    "options": [
+     "2",
+     "5",
+     "6",
+     "4"
+    ],
+    "explanation": "0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notification, 6 informational, 7 debugging. Lower is more severe."
+   }
+  },
+  {
+   "id": "mit-up-syslog-server",
+   "type": "multi",
+   "obj": "4.5",
+   "difficulty": 2,
+   "q": "Cisco IOSのsyslogについて、正しい記述はどれですか?(2つ選択してください)",
+   "options": [
+    "コンソールログはデフォルトで有効なため、メッセージはコンソールラインに表示される",
+    "syslogを使うと、NMSが機器の設定を変更できる",
+    "メッセージは、logging bufferedを設定した場合にのみ保持される",
+    "syslogサーバーは、60秒ごとに機器へメッセージを問い合わせる",
+    "リモートsyslogサーバーへ送るメッセージは、UDPポート514を使う"
+   ],
+   "answer": [
+    0,
+    4
+   ],
+   "explanation": "機器はUDP 514でサーバーへsyslogを送信し、デフォルトでコンソールにも出力します。syslogはイベントを通知するもので、設定を変更するのはSNMPのSetです。",
+   "en": {
+    "q": "Which two statements about syslog on Cisco IOS are true? (Choose two.)",
+    "options": [
+     "Console logging is on by default, so messages appear on the console line",
+     "Syslog lets an NMS change device settings",
+     "Messages are only kept if logging buffered is configured",
+     "Syslog servers poll devices for messages every 60 seconds",
+     "Messages sent to a remote syslog server use UDP port 514"
+    ],
+    "explanation": "Devices push syslog to servers on UDP 514 and log to the console by default. Syslog is for reporting events; SNMP Set is what changes settings."
+   }
+  },
+  {
+   "id": "mit-up-tftp-facts",
+   "type": "single",
+   "obj": "4.9",
+   "difficulty": 2,
+   "q": "TFTPについて正しい記述はどれですか?",
+   "options": [
+    "UDPポート69を使い、認証がない",
+    "TCPポート20と21を使う",
+    "SSHで転送を暗号化する",
+    "サーバーのディレクトリを一覧表示して移動できる"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "TFTPは最小限の機能で、指定した1つのファイルを読み書きし、UDP上で独自の確認応答を行います。TCP 20/21、ログイン、ディレクトリ操作があるのはFTPです。",
+   "en": {
+    "q": "Which statement about TFTP is true?",
+    "options": [
+     "It uses UDP port 69 and has no authentication",
+     "It uses TCP ports 20 and 21",
+     "It encrypts transfers with SSH",
+     "It lets you list and navigate server directories"
+    ],
+    "explanation": "TFTP is minimal: read or write one named file, with its own acknowledgements over UDP. FTP is the one with TCP 20/21, logins and directory commands."
+   }
+  },
+  {
+   "id": "mit-up-acl-delete-entry",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "ACL 101から、シーケンス番号30のエントリだけを削除するにはどうしますか?",
+   "options": [
+    "リスト全体を削除して作り直す必要がある",
+    "ip access-list extended 101モードでno 30を入力する",
+    "グローバルコンフィギュレーションでno access-list 101 deny tcp any any eq 80を入力する",
+    "no access-list 101 30"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "名前付きACLのコンフィギュレーションモードは番号付きリストにも使え、シーケンス番号で編集できます。グローバルでno access-list 101 ...を実行すると、ACL全体が削除されます。",
+   "en": {
+    "q": "How do you remove just the entry with sequence number 30 from ACL 101?",
+    "options": [
+     "You must delete and rebuild the whole list",
+     "In ip access-list extended 101 mode, enter no 30",
+     "no access-list 101 deny tcp any any eq 80 in global configuration",
+     "no access-list 101 30"
+    ],
+    "explanation": "Named-ACL configuration mode works for numbered lists too and edits by sequence number. no access-list 101 ... in global configuration deletes the entire ACL."
+   }
+  },
+  {
+   "id": "mit-up-acl-extended-http",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "サーバー10.0.0.10へのWebトラフィックを遮断し、それ以外のトラフィックは遮断しないエントリはどれですか?",
+   "options": [
+    "deny udp any host 10.0.0.10 eq 80",
+    "deny tcp any host 10.0.0.10 eq 80",
+    "deny ip any host 10.0.0.10",
+    "deny tcp host 10.0.0.10 any eq 80"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "拡張ACLのエントリは、プロトコル、送信元、宛先、ポートの順に指定します。HTTPはサーバーのTCP 80です。",
+   "en": {
+    "q": "Which entry blocks web traffic to server 10.0.0.10 but not other traffic to it?",
+    "options": [
+     "deny udp any host 10.0.0.10 eq 80",
+     "deny tcp any host 10.0.0.10 eq 80",
+     "deny ip any host 10.0.0.10",
+     "deny tcp host 10.0.0.10 any eq 80"
+    ],
+    "explanation": "Extended entries read protocol, source, destination, then the port. HTTP is TCP 80 to the server."
+   }
+  },
+  {
+   "id": "mit-up-acl-implicit-deny",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "「deny 10.1.1.0 0.0.0.255」だけを含むACLがインバウンドに適用されています。10.2.2.5からのトラフィックはどうなりますか?",
+   "options": [
+    "どの行にも一致しないため許可される",
+    "ACLには10.1.1.0しか指定されていないため許可される",
+    "ログに記録されるが転送される",
+    "リスト末尾の暗黙のdenyによって破棄される"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "すべてのACLの末尾には、見えないdeny anyがあります。denyだけのリストはすべてを遮断します。そうしたくない場合はpermit anyを追加します。",
+   "en": {
+    "q": "An ACL contains only \"deny 10.1.1.0 0.0.0.255\" and is applied inbound. What happens to traffic from 10.2.2.5?",
+    "options": [
+     "It is permitted because no line matches",
+     "It is permitted because the ACL only names 10.1.1.0",
+     "It is logged but forwarded",
+     "It is dropped by the implicit deny at the end of the list"
+    ],
+    "explanation": "Every ACL ends with an invisible deny any. A list with only deny entries blocks everything; add permit any if that was intended."
+   }
+  },
+  {
+   "id": "mit-up-acl-numbered-ranges",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "access-list 150 permit ip any anyは、どの種類のACLを作成しますか?",
+   "options": [
+    "拡張ACL",
+    "標準ACL",
+    "IPv6 ACL",
+    "ARP ACL"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "1~99と1300~1999は標準、100~199と2000~2699は拡張です。",
+   "en": {
+    "q": "access-list 150 permit ip any any creates which kind of ACL?",
+    "options": [
+     "An extended ACL",
+     "A standard ACL",
+     "An IPv6 ACL",
+     "An ARP ACL"
+    ],
+    "explanation": "Numbers 1 to 99 and 1300 to 1999 are standard; 100 to 199 and 2000 to 2699 are extended."
+   }
+  },
+  {
+   "id": "mit-up-acl-per-interface",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "1つのインターフェイスに適用できるIPv4 ACLはいくつですか?",
+   "options": [
+    "無制限で、順番に処理される",
+    "方向ごとに2つ",
+    "方向ごとに1つ(インバウンド1つとアウトバウンド1つ)",
+    "合計1つ"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "同じ方向に2つ目のACLを適用すると、1つ目が置き換えられます。",
+   "en": {
+    "q": "How many IPv4 ACLs can be applied to one interface?",
+    "options": [
+     "Unlimited, processed in order",
+     "Two per direction",
+     "One per direction: one inbound and one outbound",
+     "One in total"
+    ],
+    "explanation": "Applying a second ACL in the same direction replaces the first."
+   }
+  },
+  {
+   "id": "mit-up-acl-standard-match",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "標準IPv4 ACLは何を条件に一致させられますか?",
+   "options": [
+    "送信元IPアドレスのみ",
+    "送信元アドレスと宛先アドレス",
+    "送信元アドレスと宛先ポート",
+    "プロトコルと宛先アドレス"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "標準ACL(1~99、1300~1999、名前付き標準)は送信元だけを見ます。拡張ACLは、プロトコル、宛先、ポートも指定できます。",
+   "en": {
+    "q": "What can a standard IPv4 ACL match on?",
+    "options": [
+     "Only the source IP address",
+     "Source and destination addresses",
+     "Source address and destination port",
+     "Protocol and destination address"
+    ],
+    "explanation": "Standard ACLs (1 to 99, 1300 to 1999, or named standard) see only the source. Extended ACLs add protocol, destination and ports."
+   }
+  },
+  {
+   "id": "mit-up-acl-standard-placement",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "標準ACLは、通常どこに適用すべきですか?",
+   "options": [
+    "できるだけ宛先の近く",
+    "できるだけ送信元の近く",
+    "すべてのインターフェイス",
+    "VTYラインのみ"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "送信元しか確認しないため、送信元の近くに置くと、そのホストはすべての宛先に通信できなくなります。拡張ACLは、早い段階で破棄するために送信元の近くに置きます。",
+   "en": {
+    "q": "Where should a standard ACL usually be applied?",
+    "options": [
+     "As close to the destination as possible",
+     "As close to the source as possible",
+     "On every interface",
+     "Only on VTY lines"
+    ],
+    "explanation": "Because it only checks the source, a standard ACL near the source would block that host from everything. Extended ACLs go near the source to drop traffic early."
+   }
+  },
+  {
+   "id": "mit-up-acl-wildcard",
+   "type": "single",
+   "obj": "5.6",
+   "difficulty": 2,
+   "q": "172.16.32.0/20のすべてのアドレスに一致するワイルドカードマスクはどれですか?",
+   "options": [
+    "0.0.16.255",
+    "0.0.15.255",
+    "0.0.31.255",
+    "255.255.240.0"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "ワイルドカードはサブネットマスクの反転です。255.255.255.255 - 255.255.240.0 = 0.0.15.255です。",
+   "en": {
+    "q": "Which wildcard mask matches every address in 172.16.32.0/20?",
+    "options": [
+     "0.0.16.255",
+     "0.0.15.255",
+     "0.0.31.255",
+     "255.255.240.0"
+    ],
+    "explanation": "The wildcard is the inverse of the mask: 255.255.255.255 minus 255.255.240.0 = 0.0.15.255."
+   }
+  },
+  {
+   "id": "mit-up-dai-binding",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "ダイナミックARPインスペクション(DAI)は、untrustedポートで受信したARPパケットを何と照合しますか?",
+   "options": [
+    "ルーティングテーブル",
+    "CDPネイバーテーブル",
+    "DHCPスヌーピングのバインディングテーブル(と、設定されたARP ACL)",
+    "MACアドレステーブル"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "DAIは、IPとMACの組がスヌーピングのバインディングにないARPメッセージを破棄し、ARPポイズニングを防ぎます。",
+   "en": {
+    "q": "What does Dynamic ARP Inspection check ARP packets on untrusted ports against?",
+    "options": [
+     "The routing table",
+     "The CDP neighbor table",
+     "The DHCP snooping binding table (and any ARP ACLs)",
+     "The MAC address table"
+    ],
+    "explanation": "DAI drops ARP messages whose IP-to-MAC pairing is not in the snooping bindings, which stops ARP poisoning."
+   }
+  },
+  {
+   "id": "mit-up-dai-static-host",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "DAIを有効にした後、スタティックIPアドレスを持つサーバーが通信できなくなりましたが、DHCPクライアントは正常です。何を追加すべきですか?",
+   "options": [
+    "スタティックMACアドレステーブルエントリ",
+    "ip arp inspection validate src-mac",
+    "サーバーのIPとMACを許可するARP ACLを作成し、ip arp inspection filterで適用する",
+    "サーバーのポートにip dhcp snooping trustを設定し、他は何もしない"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "スタティック設定のホストはスヌーピングテーブルに載らないため、DAIにはバインディングがありません。ARP ACL(またはポートを信頼する設定)で通過できます。",
+   "en": {
+    "q": "After DAI is enabled, a server with a static IP address loses connectivity while DHCP clients are fine. What should you add?",
+    "options": [
+     "A static MAC address table entry",
+     "ip arp inspection validate src-mac",
+     "An ARP ACL permitting the server’s IP and MAC, applied with ip arp inspection filter",
+     "ip dhcp snooping trust on the server’s port and nothing else"
+    ],
+    "explanation": "A static host never appears in the snooping table, so DAI has no binding for it. An ARP ACL (or trusting the port) lets it through."
+   }
+  },
+  {
+   "id": "mit-up-dhcp-snooping-option82",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "アクセススイッチでDHCPスヌーピングを有効にした後、リレー経由で到達するIOSのDHCPサーバーから、配下のクライアントがリースを取得できなくなりました。よくある原因はどれですか?",
+   "options": [
+    "DHCPスヌーピングがすべてのDISCOVERメッセージを遮断する",
+    "リレーをuntrustedポートとして設定する必要がある",
+    "スヌーピングには、全クライアントのスタティックバインディングが必要である",
+    "スイッチがOption 82を挿入し、サーバーがそれを拒否する。no ip dhcp snooping information optionを使う"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "デフォルトでは、スイッチはgiaddrが0のままOption 82を追加します。多くのサーバーはこれを破棄します。",
+   "en": {
+    "q": "After enabling DHCP snooping on an access switch, clients behind it stop getting leases from an IOS DHCP server reached through a relay. What is a common cause?",
+    "options": [
+     "DHCP snooping blocks all DISCOVER messages",
+     "The relay must be configured as an untrusted port",
+     "Snooping requires a static binding for every client",
+     "The switch inserts option 82 and the server rejects it; use no ip dhcp snooping information option"
+    ],
+    "explanation": "By default the switch adds option 82 with a zero giaddr, which many servers drop."
+   },
+   "flag": "正解の対処(no ip dhcp snooping information option)は妥当。ただし本問はリレー経由の構成で、giaddr=0かつOption 82付きのパケットを破棄するのは通常、最初に受け取るIOSのリレーエージェント(またはサーバー機能)である。「サーバーが拒否する」という説明は簡略化されている。"
+  },
+  {
+   "id": "mit-up-dhcp-snooping-untrusted",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "DHCPスヌーピングが有効です。untrustedポートに届いた場合に破棄されるメッセージはどれですか?",
+   "options": [
+    "DHCPOFFER",
+    "DHCPDISCOVER",
+    "DHCPREQUEST",
+    "リースを保持しているクライアントからのDHCPRELEASE"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "サーバーからのメッセージ(OFFER、ACK、NAK)はtrustedポートでのみ受け付けるため、不正なDHCPサーバーを防げます。正規のサーバーに向かうアップリンクを信頼します。",
+   "en": {
+    "q": "DHCP snooping is enabled. Which message arriving on an untrusted port is dropped?",
+    "options": [
+     "DHCPOFFER",
+     "DHCPDISCOVER",
+     "DHCPREQUEST",
+     "DHCPRELEASE from the client that holds the lease"
+    ],
+    "explanation": "Server messages (OFFER, ACK, NAK) are only accepted on trusted ports, which stops rogue DHCP servers. Trust the uplink toward the real server."
+   }
+  },
+  {
+   "id": "mit-up-errdisable-recover",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "ポートセキュリティ違反でポートがerr-disabledになりました。不正な機器は取り外しました。手動でポートを復旧するにはどうしますか?",
+   "options": [
+    "インターフェイスでshutdownの後にno shutdownを実行する",
+    "インターフェイスでclear port-securityだけを実行する",
+    "no switchport port-security violation",
+    "スイッチを再起動する以外に方法はない"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "ポートを一度落として上げ直すと、err-disabledが解除されます。errdisable recovery cause psecure-violationを使うと、一定時間後に自動で復旧できます。",
+   "en": {
+    "q": "A port is err-disabled after a port security violation. You have removed the rogue device. How do you bring the port back by hand?",
+    "options": [
+     "shutdown, then no shutdown on the interface",
+     "clear port-security on the interface only",
+     "no switchport port-security violation",
+     "Reload the switch; nothing else works"
+    ],
+    "explanation": "Bouncing the port clears err-disabled. errdisable recovery cause psecure-violation can do it automatically after an interval."
+   }
+  },
+  {
+   "id": "mit-up-ipsec-esp-ah",
+   "type": "single",
+   "obj": "5.5",
+   "difficulty": 2,
+   "q": "暗号化を提供するIPsecのプロトコルはどれですか?",
+   "options": [
+    "GRE",
+    "ESP",
+    "AH",
+    "IKE"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "ESPは機密性、完全性、認証を提供します。AHは完全性と認証だけです。IKEは鍵をネゴシエートし、GREは暗号化されないトンネルです。",
+   "en": {
+    "q": "Which IPsec protocol provides encryption?",
+    "options": [
+     "GRE",
+     "ESP",
+     "AH",
+     "IKE"
+    ],
+    "explanation": "ESP gives confidentiality, integrity and authentication. AH gives integrity and authentication only. IKE negotiates the keys; GRE is unencrypted tunneling."
+   }
+  },
+  {
+   "id": "mit-up-ipsec-tunnel-mode",
+   "type": "single",
+   "obj": "5.5",
+   "difficulty": 2,
+   "q": "IPsecのトンネルモードでは、何が保護されますか?",
+   "options": [
+    "ペイロードのみで、元のIPヘッダーは維持される",
+    "外側のIPヘッダーのみ",
+    "何も保護されず、トンネルモードはルーティングを追加するだけ",
+    "元のIPパケット全体が保護され、新しい外側のIPヘッダーが付く"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "サイト間VPNは、ゲートウェイ間でトンネルモードを使います。トランスポートモードは元のヘッダーを維持してペイロードだけを保護し、通常はエンドホスト間で使います。",
+   "en": {
+    "q": "In IPsec tunnel mode, what is protected?",
+    "options": [
+     "Only the payload, keeping the original IP header",
+     "Only the outer IP header",
+     "Nothing; tunnel mode only adds routing",
+     "The whole original IP packet, which gets a new outer IP header"
+    ],
+    "explanation": "Site-to-site VPNs use tunnel mode between gateways. Transport mode keeps the original header and protects only the payload, typically between two end hosts."
+   }
+  },
+  {
+   "id": "mit-up-local-user-secret",
+   "type": "single",
+   "obj": "5.3",
+   "difficulty": 2,
+   "q": "パスワードを強力なハッシュとして保存するローカルユーザーを作成するコマンドはどれですか?",
+   "options": [
+    "enable password Str0ng!",
+    "line vty 0 15 password Str0ng!",
+    "username admin secret Str0ng!",
+    "username admin password Str0ng!"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "secretはハッシュ(タイプ5、8、9)を保存します。passwordは平文、またはservice password-encryptionによる復号可能なタイプ7で保存します。",
+   "en": {
+    "q": "Which command creates a local user whose password is stored as a strong hash?",
+    "options": [
+     "enable password Str0ng!",
+     "line vty 0 15 password Str0ng!",
+     "username admin secret Str0ng!",
+     "username admin password Str0ng!"
+    ],
+    "explanation": "secret stores a hash (type 5, 8 or 9). password stores plain text, or reversible type 7 with service password-encryption."
+   }
+  },
+  {
+   "id": "mit-up-password-encryption",
+   "type": "single",
+   "obj": "5.3",
+   "difficulty": 2,
+   "q": "service password-encryptionは何をしますか?",
+   "options": [
+    "Telnetの代わりにSSHを強制する",
+    "設定内の平文パスワードを、弱く復号可能なタイプ7形式で難読化する",
+    "すべてのパスワードをSHA-256でハッシュ化する",
+    "startup-configファイルを暗号化する"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "のぞき見を防ぐ程度の効果しかなく、タイプ7は簡単に復号できます。実際の保護にはsecretを使います。",
+   "en": {
+    "q": "What does service password-encryption do?",
+    "options": [
+     "Forces SSH instead of Telnet",
+     "Obscures plain-text passwords in the configuration with weak, reversible type 7 encoding",
+     "Hashes every password with SHA-256",
+     "Encrypts the startup-config file"
+    ],
+    "explanation": "It only stops shoulder-surfing; type 7 is trivially reversed. Use secret for real protection."
+   }
+  },
+  {
+   "id": "mit-up-port-security-defaults",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "アクセスポートでswitchport port-securityだけを入力し、他は何も設定しません。デフォルトはどれですか?",
+   "options": [
+    "許可MACアドレス2個、違反モードはshutdown",
+    "許可MACアドレス1個、違反モードはshutdown",
+    "MACアドレス数は無制限、違反モードはprotect",
+    "許可MACアドレス1個、違反モードはrestrict"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "そのポートで2つ目のMACアドレスが現れると、err-disabledになります。上限はswitchport port-security maximumで増やします。",
+   "en": {
+    "q": "You enter switchport port-security on an access port and nothing else. What are the defaults?",
+    "options": [
+     "Two MAC addresses allowed, violation mode shutdown",
+     "One MAC address allowed, violation mode shutdown",
+     "Unlimited MAC addresses, violation mode protect",
+     "One MAC address allowed, violation mode restrict"
+    ],
+    "explanation": "A second MAC on the port err-disables it. Raise the limit with switchport port-security maximum."
+   }
+  },
+  {
+   "id": "mit-up-port-security-dynamic",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "デフォルトのdynamic DTPモードのままのポートで、switchport port-securityが拒否されます。なぜですか?",
+   "options": [
+    "ポートセキュリティには、ポートを静的にアクセス(またはトランク)に設定する必要がある",
+    "ポートセキュリティはルーテッドポートでのみ動作する",
+    "先にポートをshutdownする必要がある",
+    "ポートセキュリティにはDHCPスヌーピングが必要である"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先にswitchport mode accessを設定します。トランクをネゴシエートする可能性があるポートには、ポートセキュリティを設定できません。",
+   "en": {
+    "q": "switchport port-security is rejected on a port left at its default dynamic DTP mode. Why?",
+    "options": [
+     "Port security needs the port statically set to access (or trunk)",
+     "Port security only works on routed ports",
+     "The port must first be shut down",
+     "Port security needs DHCP snooping"
+    ],
+    "explanation": "Set switchport mode access first. A port that might negotiate a trunk cannot have port security."
+   }
+  },
+  {
+   "id": "mit-up-port-security-restrict",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "違反モードのrestrictとprotectの違いは何ですか?",
+   "options": [
+    "restrictはフレームを許可してログに記録する",
+    "どちらも違反フレームを破棄するが、restrictはログ記録と違反カウントも行う",
+    "restrictはポートをerr-disabledにするが、protectはしない",
+    "protectは違反をログに記録し、restrictは何も通知せず破棄する"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "shutdownはポートをerr-disabledにします。restrictは破棄して記録し、protectは通知せず破棄します。",
+   "en": {
+    "q": "What is the difference between the restrict and protect violation modes?",
+    "options": [
+     "Restrict allows the frames but logs them",
+     "Both drop offending frames, but restrict also logs and counts violations",
+     "Restrict err-disables the port; protect does not",
+     "Protect logs violations; restrict silently drops"
+    ],
+    "explanation": "Shutdown err-disables the port; restrict drops and records; protect drops silently."
+   }
+  },
+  {
+   "id": "mit-up-ra-guard",
+   "type": "single",
+   "obj": "5.7",
+   "difficulty": 2,
+   "q": "ユーザーのノートPCがIPv6のRouter Advertisementを送り始め、ホストがそれをゲートウェイに選んでいます。これを止めるスイッチの機能はどれですか?",
+   "options": [
+    "ダイナミックARPインスペクション",
+    "ホスト側ポートのRAガード",
+    "DHCPスヌーピング",
+    "BPDUガード"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "RAガードは、接続機器がホストだとするポリシーのポートに届いたRouter Advertisementを破棄します。",
+   "en": {
+    "q": "A user’s laptop starts sending IPv6 Router Advertisements and hosts pick it as their gateway. Which switch feature stops this?",
+    "options": [
+     "Dynamic ARP Inspection",
+     "RA guard on host-facing ports",
+     "DHCP snooping",
+     "BPDU guard"
+    ],
+    "explanation": "RA guard drops Router Advertisements arriving on ports whose policy says the attached device is a host."
+   }
+  },
+  {
+   "id": "mit-up-vpn-remote-access",
+   "type": "single",
+   "obj": "5.5",
+   "difficulty": 2,
+   "q": "リモートアクセスVPNを説明しているのはどれですか?",
+   "options": [
+    "1台の端末上のクライアントソフトウェアが、会社のVPNゲートウェイへトンネルを構築する(多くはTLSまたはIPsec)",
+    "2台のルーターが、2つの拠点間に常時接続のトンネルを維持する",
+    "MPLSプロバイダーがラベルで顧客を分離する",
+    "拠点のユーザーがプロキシ経由でインターネットに接続する"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "リモートアクセスVPNは、1台のエンド端末を必要なときに接続します。サイト間VPNは、通常IPsecを使い、ゲートウェイを介してネットワーク全体を接続します。",
+   "en": {
+    "q": "Which describes a remote-access VPN?",
+    "options": [
+     "Client software on one device builds a tunnel to the company’s VPN gateway, often with TLS or IPsec",
+     "Two routers keep a permanent tunnel between two offices",
+     "An MPLS provider separates customers with labels",
+     "Branch users reach the internet through a proxy"
+    ],
+    "explanation": "Remote-access VPNs connect one end device on demand; site-to-site VPNs connect whole networks through their gateways, usually with IPsec."
+   }
+  },
+  {
+   "id": "mit-up-wifi-enterprise",
+   "type": "single",
+   "obj": "5.9",
+   "difficulty": 2,
+   "q": "WPA2-Enterpriseは、各ユーザーの認証に何を使いますか?",
+   "options": [
+    "全ユーザーで共有する1つのパスフレーズ",
+    "クライアントのMACアドレス",
+    "暗号化のないWebポータル",
+    "RADIUSなどの認証サーバーを使う802.1X"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "エンタープライズモードは、802.1X上のEAPで各ユーザーを認証し、RADIUSサーバーが確認するため、ユーザーを個別に無効化できます。",
+   "en": {
+    "q": "What does WPA2-Enterprise use to authenticate each user?",
+    "options": [
+     "One passphrase shared by every user",
+     "The client’s MAC address",
+     "A web portal with no encryption",
+     "802.1X with an authentication server such as RADIUS"
+    ],
+    "explanation": "Enterprise mode authenticates each user with EAP over 802.1X, checked by a RADIUS server, so users can be revoked individually."
+   }
+  },
+  {
+   "id": "mit-up-wifi-wpa3",
+   "type": "single",
+   "obj": "5.9",
+   "difficulty": 2,
+   "q": "事前共有鍵のハンドシェイクを、SAE(Simultaneous Authentication of Equals)に置き換えるセキュリティモードはどれですか?",
+   "options": [
+    "WEP",
+    "WPA3-Personal",
+    "WPA2-Personal",
+    "WPA2-Enterprise"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "WPA3-PersonalはSAEを使い、パスフレーズへのオフライン辞書攻撃に強くなります。WPA2-PersonalはPSKの4ウェイハンドシェイクを使います。",
+   "en": {
+    "q": "Which security mode replaces the pre-shared key handshake with SAE (Simultaneous Authentication of Equals)?",
+    "options": [
+     "WEP",
+     "WPA3-Personal",
+     "WPA2-Personal",
+     "WPA2-Enterprise"
+    ],
+    "explanation": "WPA3-Personal uses SAE, which resists offline dictionary attacks on the passphrase. WPA2-Personal uses a PSK four-way handshake."
+   }
+  },
+  {
+   "id": "mit-up-agentic-ai",
+   "type": "single",
+   "obj": "6.4",
+   "difficulty": 2,
+   "q": "ネットワーク運用において、エージェント型AIシステムと生成AIチャットボットの違いは何ですか?",
+   "options": [
+    "ルーティングプロトコルを機械学習に置き換える",
+    "データを読むだけなので権限が不要である",
+    "目標に向けて複数ステップの作業を計画し、showコマンドの実行などのツールを使って行動できる",
+    "自然言語で質問に答えるだけである"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "エージェントは、ループの中でツールを選んで呼び出しながら目標を追求します。行動できるため、範囲を限定した権限と人間の監督が必要です。",
+   "en": {
+    "q": "What sets an agentic AI system apart from a generative AI chatbot in network operations?",
+    "options": [
+     "It replaces routing protocols with machine learning",
+     "It needs no permissions because it only reads data",
+     "It can plan multi-step tasks and act on them with tools, such as running show commands, toward a goal",
+     "It only answers questions in natural language"
+    ],
+    "explanation": "An agent pursues a goal by choosing and calling tools in a loop. Because it can act, it needs scoped permissions and human oversight."
+   }
+  },
+  {
+   "id": "mit-up-agentic-ai-oversight",
+   "type": "single",
+   "obj": "6.4",
+   "difficulty": 2,
+   "q": "AIエージェントが障害を診断し、本番環境のコアスイッチの設定変更を提案しました。適切な対応はどれですか?",
+   "options": [
+    "適用してから、エージェント自身に作業を確認させる",
+    "AIの出力は役に立たないので、提案を無視する",
+    "適用する前に、変更内容とロールバック手順を確認して承認する",
+    "障害を見つけたのはエージェントなので、すぐに適用させる"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "エージェントは診断を速めますが、本番環境の変更には、人間の関与、根拠に照らした検証、元に戻す手段が必要です。",
+   "en": {
+    "q": "An AI agent diagnoses an outage and proposes a configuration change on a production core switch. What is the sound practice?",
+    "options": [
+     "Apply it, then ask the agent to check its own work",
+     "Ignore the proposal; AI output is never useful",
+     "Review and approve the change, and its rollback, before it is applied",
+     "Let the agent apply it at once, since it found the fault"
+    ],
+    "explanation": "Agents speed up diagnosis, but changes to production need a human in the loop, validation against the evidence and a way back."
+   }
+  },
+  {
+   "id": "mit-up-ansible-agentless",
+   "type": "single",
+   "obj": "6.6",
+   "difficulty": 2,
+   "q": "Ansibleについて正しい記述はどれですか?",
+   "options": [
+    "すべてのルーターにエージェントをインストールする必要がある",
+    "機器が定期的にAnsibleから設定を取得する",
+    "プレイブックはRubyで記述する",
+    "エージェントレスで、YAMLのプレイブックを使いSSH経由で変更をプッシュする"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Ansibleは、管理対象機器にSSH(またはAPI)があれば動作します。PuppetやChefは、従来エージェントとプル型を使います。",
+   "en": {
+    "q": "Which statement about Ansible is true?",
+    "options": [
+     "It needs an agent installed on every router",
+     "Devices pull their configuration from it on a schedule",
+     "Its playbooks are written in Ruby",
+     "It is agentless and pushes changes over SSH using YAML playbooks"
+    ],
+    "explanation": "Ansible needs only SSH (or an API) on the managed device. Puppet and Chef traditionally use agents and a pull model."
+   }
+  },
+  {
+   "id": "mit-up-ansible-inventory",
+   "type": "single",
+   "obj": "6.6",
+   "difficulty": 2,
+   "q": "Ansibleのインベントリファイルは何を定義しますか?",
+   "options": [
+    "実行するタスクとその順序",
+    "インストールするPythonモジュール",
+    "設定のコミット履歴",
+    "管理対象ホストと、それが属するグループ"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "インベントリはホストとグループ(と変数)を列挙し、プレイブックはそのホストにタスクを割り当てます。",
+   "en": {
+    "q": "In Ansible, what does the inventory file define?",
+    "options": [
+     "The tasks to run, in order",
+     "The Python modules to install",
+     "The commit history of the configurations",
+     "The managed hosts and the groups they belong to"
+    ],
+    "explanation": "The inventory lists hosts and groups (with variables); a playbook maps tasks onto hosts from it."
+   }
+  },
+  {
+   "id": "mit-up-mgmt-approaches",
+   "type": "single",
+   "obj": "6.6",
+   "difficulty": 2,
+   "q": "あるチームは、全機器の設定をテンプレートとしてGitに保存し、レビュー後にパイプライン経由でのみ変更を適用しています。これはどの管理アプローチですか?",
+   "options": [
+    "Infrastructure as Code",
+    "デバイス単位の管理",
+    "クラウドベースの管理",
+    "アウトオブバンド管理"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "IaCは、設定をバージョン管理しレビューできるコードとして扱い、自動化で適用するため、変更が再現可能で監査できます。デバイス単位の管理は、1台ずつログインする方法です。",
+   "en": {
+    "q": "A team stores every device configuration as templates in Git and applies changes only through a pipeline after review. Which management approach is this?",
+    "options": [
+     "Infrastructure as code",
+     "Device-based management",
+     "Cloud-based management",
+     "Out-of-band management"
+    ],
+    "explanation": "IaC treats configuration as versioned, reviewable code applied by automation, so changes are repeatable and auditable. Device-based means logging in to each box."
+   }
+  },
+  {
+   "id": "mit-up-mgmt-cloud",
+   "type": "single",
+   "obj": "6.2",
+   "difficulty": 2,
+   "q": "50拠点のAPとスイッチを、ベンダーがホストするWebダッシュボードから設定・監視しています。これはどのアプローチですか?",
+   "options": [
+    "デバイス単位の管理",
+    "Infrastructure as Code",
+    "コントローラーを使わない自律型管理",
+    "クラウドベースの管理"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "クラウド管理型の機器(例: Meraki)はホスト型コントローラーに接続するため、拠点にコントローラーを置く必要がありません。",
+   "en": {
+    "q": "APs and switches at fifty branches are configured and monitored from a vendor-hosted web dashboard. Which approach is that?",
+    "options": [
+     "Device-based management",
+     "Infrastructure as code",
+     "Controller-less autonomous management",
+     "Cloud-based management"
+    ],
+    "explanation": "Cloud-managed devices (Meraki, for example) call home to a hosted controller, so no on-site controller is needed."
+   }
+  },
+  {
+   "id": "mit-up-prompt-data-classification",
+   "type": "single",
+   "obj": "6.4",
+   "difficulty": 2,
+   "q": "公開の生成AIサービスに、ルーターのrunning-configを説明させたいとします。最初に何をすべきですか?",
+   "options": [
+    "AIがログインできるように、enable secretを追加する",
+    "JSONに変換する",
+    "データ分類ポリシーで社外に出すことが許可されていない秘密情報や内部情報を削除する",
+    "正確な回答を得るため、そのまま貼り付ける"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "外部サービスに送ったプロンプトは、管理下を離れます。パスワード、鍵、SNMPコミュニティ、内部のアドレス体系は、多くの場合、制限対象のデータです。",
+   "en": {
+    "q": "You want a public generative AI service to explain a router’s running-config. What should you do first?",
+    "options": [
+     "Add your enable secret so the AI can log in",
+     "Convert it to JSON",
+     "Remove secrets and internal details the data classification policy does not allow to leave the company",
+     "Paste it as is so the answer is accurate"
+    ],
+    "explanation": "Prompts sent to an external service leave your control. Passwords, keys, SNMP communities and internal addressing are often restricted data."
+   }
+  },
+  {
+   "id": "mit-up-prompt-output-format",
+   "type": "single",
+   "obj": "6.4",
+   "difficulty": 2,
+   "q": "出力形式を指示しているプロンプトの行はどれですか?",
+   "options": [
+    "「以下はshow ip ospf neighborの出力です。」",
+    "「R2にOSPFネイバーがない原因を調べてください。」",
+    "「interface、status、problemの列を持つ表で回答してください。」",
+    "「あなたはCisco TACのエンジニアです。」"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "他の行は、それぞれペルソナ、提供データ、指示です。決まった形式を求めると、回答の確認やツールへの入力が容易になります。",
+   "en": {
+    "q": "Which prompt line is an output format instruction?",
+    "options": [
+     "\"Here is the output of show ip ospf neighbor.\"",
+     "\"Find why R2 has no OSPF neighbors.\"",
+     "\"Answer as a table with columns: interface, status, problem.\"",
+     "\"You are a Cisco TAC engineer.\""
+    ],
+    "explanation": "The other lines are a persona, supplied data and the instruction. Asking for a fixed format makes the answer easy to check or feed into a tool."
+   }
+  },
+  {
+   "id": "mit-up-prompt-persona",
+   "type": "single",
+   "obj": "6.4",
+   "difficulty": 2,
+   "q": "「あなたは銀行の変更をレビューするシニアネットワークエンジニアです。」で始まるプロンプトがあります。これはプロンプトのどの構成要素ですか?",
+   "options": [
+    "コンテキストウィンドウ",
+    "ペルソナ",
+    "出力形式",
+    "データ分類"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "ペルソナは、モデルがどの役割と専門性で回答するかを設定します。指示は何をするか、出力形式はどう提示するかを述べます。",
+   "en": {
+    "q": "A prompt begins \"You are a senior network engineer reviewing changes for a bank.\" Which prompt component is that?",
+    "options": [
+     "Context window",
+     "Persona",
+     "Output format",
+     "Data classification"
+    ],
+    "explanation": "A persona sets the role and expertise the model should answer from. Instructions say what to do; output format says how to present it."
+   }
+  },
+  {
+   "id": "mit-up-rest-verbs",
+   "type": "single",
+   "obj": "6.5",
+   "difficulty": 2,
+   "q": "RESTCONFクライアントが機器のインターフェイス設定を読み取るために使うHTTPメソッドはどれですか?",
+   "options": [
+    "POST",
+    "PUT",
+    "DELETE",
+    "GET"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "GETは読み取り、POSTは作成、PUTは置換、PATCHはリソースの一部更新、DELETEは削除です。",
+   "en": {
+    "q": "Which HTTP method does a RESTCONF client use to read a device’s interface configuration?",
+    "options": [
+     "POST",
+     "PUT",
+     "DELETE",
+     "GET"
+    ],
+    "explanation": "GET reads, POST creates, PUT replaces, PATCH updates part of a resource and DELETE removes it."
+   }
+  },
+  {
+   "id": "mit-up-restconf-transport",
+   "type": "single",
+   "obj": "6.5",
+   "difficulty": 2,
+   "q": "IOS XEルーターでRESTCONFを使うには、何を有効にする必要がありますか?",
+   "options": [
+    "VTYラインのTelnet",
+    "ルーター上のAnsibleインベントリ",
+    "HTTPSサーバーとrestconfコマンド",
+    "SNMPv3とトラップ送信先ホスト"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "RESTCONFはHTTPS上で動作し、YANGでモデル化されたデータをJSONまたはXMLで提供します。",
+   "en": {
+    "q": "What does RESTCONF need enabled on an IOS XE router?",
+    "options": [
+     "Telnet on the VTY lines",
+     "An Ansible inventory on the router",
+     "The HTTPS server and the restconf command",
+     "SNMPv3 and a trap host"
+    ],
+    "explanation": "RESTCONF runs over HTTPS and exposes YANG-modelled data as JSON or XML."
+   }
+  },
+  {
+   "id": "mit-up-sdn-northbound",
+   "type": "single",
+   "obj": "6.3.b",
+   "difficulty": 2,
+   "q": "コントローラーベースのネットワークで、ノースバウンドインターフェイスは何を接続しますか?",
+   "options": [
+    "コントローラーと、それが管理するネットワーク機器",
+    "アクセススイッチとディストリビューションスイッチ",
+    "クラスター内の2台のコントローラー",
+    "コントローラーと、アプリケーションやスクリプト(通常はREST API経由)"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "サウスバウンドインターフェイス(NETCONF、OpenFlow、SSH経由のCLI)は機器に接続し、ノースバウンドAPIはアプリや自動化ツールがコントローラーと通信できるようにします。",
+   "en": {
+    "q": "In controller-based networking, what does the northbound interface connect?",
+    "options": [
+     "The controller to the network devices it manages",
+     "Access switches to distribution switches",
+     "Two controllers in a cluster",
+     "The controller to applications and scripts, usually through a REST API"
+    ],
+    "explanation": "Southbound interfaces (NETCONF, OpenFlow, CLI over SSH) reach the devices; northbound APIs let apps and automation talk to the controller."
+   }
+  }
+ ]
+}
